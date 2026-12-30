@@ -122,7 +122,7 @@ export const TOOLS: Project[] = [
       type: "phones",
       images: [selfTracker01, selfTracker02, selfTracker03].map(phone),
     },
-    url: "https://self-tracker-e2b4a.web.app",
+    url: "https://selftrack.melkoh.dev",
     needsAccount: true,
   },
   {
