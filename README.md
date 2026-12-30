@@ -1,17 +1,14 @@
 # melkoh.dev
 
-Personal portfolio site for **Melkoh** — built with React 19, TypeScript, Tailwind CSS 4, and Vite.
+Melkoh's portfolio, and the home of their tools, built with React 19, TypeScript, Tailwind CSS 4, and Vite.
 
 ## Features
 
-- **Atomic design** — components organized as atoms, molecules, and organisms
-- **Scroll spy navigation** — active nav link updates as you scroll, smooth-scroll on click
-- **Glassmorphism navbar** — frosted-glass fixed header with backdrop blur
-- **Bento grid portfolio** — asymmetric card layout showcasing projects
-- **Responsive** — mobile-first design that adapts to any screen size
-- **i18n** — English and Spanish via i18next with auto browser language detection
-- **Design system** — 40+ custom color tokens following Material Design 3 tonal palette
-- **Dark mode ready** — Tailwind `dark:` variants wired throughout
+- **Project shelf**: every tool and project is a small animated object on a shelf
+- **Project details**: choosing an object opens its description, tech stack, screenshots and links right below it
+- **Made for phones too**: three objects per shelf, and details in a sheet with screenshots to swipe through
+- **English and Spanish**: follows the browser's language, with a switch in the header
+- **Reduced motion**: nothing moves for people who ask their device for less motion
 
 ## Tech Stack
 
@@ -23,8 +20,7 @@ Personal portfolio site for **Melkoh** — built with React 19, TypeScript, Tail
 | Routing   | React Router DOM 7                |
 | i18n      | i18next, react-i18next            |
 | Linting   | ESLint 9 (flat config), Prettier  |
-| Icons     | Material Symbols (Google Fonts)   |
-| Fonts     | Inter (Google Fonts)              |
+| Fonts     | Fredoka (Google Fonts)            |
 
 ## Getting Started
 
@@ -68,40 +64,36 @@ yarn format:check  # Check formatting without writing
 
 ```
 src/
+├── assets/                 # Screenshots
 ├── components/
-│   ├── atoms/              # Smallest reusable UI units
-│   │   ├── Button.tsx         # Primary/secondary/tertiary variants
-│   │   ├── IconButton.tsx     # Icon-only action button
-│   │   ├── Logo.tsx           # Brand mark
-│   │   ├── MaterialIcon.tsx   # Material Symbols wrapper
-│   │   ├── NavLink.tsx        # Nav item with active state
-│   │   └── SectionLabel.tsx   # Uppercase tracking label
-│   ├── molecules/          # Composed atom groups
-│   │   ├── NavActions.tsx     # Search + grid icon buttons
-│   │   ├── NavLinks.tsx       # Scroll-spy nav with smooth scroll
-│   │   └── SocialLinks.tsx    # Footer social links
-│   └── organisms/          # Full page sections
-│       ├── AboutSection.tsx   # Sticky title + philosophy text
-│       ├── BentoGrid.tsx      # Project cards (Solve Arena featured)
-│       ├── ContactSection.tsx # Dark CTA with email
-│       ├── Footer.tsx         # Copyright + social links
-│       ├── HeroSection.tsx    # Full-viewport hero
-│       └── Navbar.tsx         # Glassmorphism fixed nav
-├── lib/
-│   └── hooks/
-│       └── useActiveSection.ts  # Scroll-position-based scroll spy
-├── localization/
-│   ├── index.ts            # i18next setup + language detector
-│   └── locales/
-│       ├── en.json            # English translations
-│       └── es.json            # Spanish translations
-├── pages/
-│   ├── App.tsx             # Router entry point
-│   └── HomePage.tsx        # Composes all organisms
-├── index.css               # Tailwind v4 @theme + global styles
-├── main.tsx                # React DOM render
-└── vite-env.d.ts           # Vite type definitions
+│   ├── atoms/
+│   │   ├── objects/           # Drawn objects, one file each
+│   │   ├── CloseButton.tsx
+│   │   ├── icons.tsx
+│   │   └── SectionTitle.tsx
+│   ├── molecules/
+│   │   ├── ProjectGallery.tsx # Screenshots in a project panel
+│   │   ├── ProjectPanel.tsx   # Details of one project, under the shelf
+│   │   ├── ProjectSheet.tsx   # The same details on a phone
+│   │   ├── ProjectDetails.tsx # Text and stack, shared by both
+│   │   ├── ProjectLinks.tsx   # Open and code buttons, shared by both
+│   │   ├── ScreenshotStrip.tsx # Screenshots to swipe through
+│   │   └── ShelfButton.tsx    # Object, shelf and name
+│   └── organisms/          # Page sections; ProjectShelves opens the panels
+├── data/
+│   └── projects.ts         # Projects, their stacks, links and screenshots
+├── lib/hooks/              # useMediaQuery
+├── localization/           # i18next setup and en/es texts
+├── pages/                  # Router and home page
+├── index.css               # Tailwind theme and object animations
+└── main.tsx
 ```
+
+## Adding a Project
+
+1. Draw its object in `src/components/atoms/objects/`, on the 200 by 220 frame of `ShelfObject`
+2. Add it to `TOOLS` or `WORK` in `src/data/projects.ts`. Without a `url` it shows as on the way; add `code` only for public repositories
+3. Add its text under `projects.<id>` in both locale files, with one caption per screenshot, or a single one for `phones` galleries
 
 ## Adding a New Language
 

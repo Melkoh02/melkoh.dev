@@ -1,134 +1,228 @@
 {
-  "brand": {
-    "name": "Melkoh"
-  },
   "nav": {
-    "home": "Inicio",
-    "projects": "Proyectos",
-    "experience": "Experiencia",
-    "about": "Acerca",
+    "label": "Principal",
+    "tools": "Herramientas",
+    "work": "Trabajos",
+    "about": "Sobre mí",
     "contact": "Contacto"
   },
   "hero": {
-    "label": "Desarrollador Full Stack",
-    "title": "Melkoh.",
-    "description": "Diseñando estructuras de software con la precisión de un maestro relojero. Construyendo experiencias digitales que resisten la prueba del tiempo.",
-    "cta": "VER PROYECTOS"
+    "title": "Cosas que hice, para que las uses gratis",
+    "description": "Soy Melkoh, desarrollador full stack. Elige algo del estante para ver qué hace y cómo está hecho."
   },
-  "portfolio": {
-    "solveArenaLabel": "Código Abierto — 02",
-    "solveArenaTitle": "Solve Arena",
-    "solveArenaSubtitle": "Cronómetro de speedcube para todos los eventos WCA — compite contra amigos en salas multijugador en tiempo real o practica solo en modo offline.",
-    "solveArenaAlt": "Solve Arena — interfaz de cronómetro de speedcube multijugador",
-    "realtimeTitle": "Construido Con",
-    "realtimeDescription": "React 19, TypeScript, Socket.IO, MobX, MUI 7, cubing.js",
-    "realtimeFeatures": "Salas multijugador, scrambles WCA, resultados en vivo, promedios ao5/ao12, tema oscuro",
-    "realtimeTechLabel": "Stack",
-    "realtimeFeaturesLabel": "Características",
-    "mangoLabel": "Proyecto Destacado — 01",
-    "mangoAlt": "Billetera Mango — interfaz de app fintech móvil",
-    "mangoTitle": "Billetera Mango",
-    "mangoSubtitle": "Desarrollador React Native para una de las apps fintech más usadas de Paraguay. Construyendo y manteniendo funcionalidades de alta calidad para una billetera electrónica con más de 1 millón de usuarios activos.",
-    "mangoRole": "Desarrollador React Native — Equipo Móvil",
-    "mangoStat": "1M+",
-    "mangoStatLabel": "Usuarios Activos",
-    "mangoStatDescription": "Una de las billeteras electrónicas líderes de Paraguay, procesando pagos, transferencias y servicios de crédito a escala.",
-    "coopYsaLabel": "Freelance — 03",
-    "coopYsaTitle": "Cooperativa Ysateños",
-    "coopYsaSubtitle": "Sitio web bilingüe para una cooperativa financiera paraguaya. Diseñado con una estética de santuario arquitectónico, refinado, institucional y confiable.",
-    "coopYsaAlt": "Cooperativa Ysateños — interfaz del sitio web de la cooperativa",
-    "coopYsaTechLabel": "Stack",
-    "coopYsaTechDescription": "React 19, TypeScript, Vite 7, Tailwind CSS 4, i18next, React Router 7",
-    "coopYsaFeaturesLabel": "Características",
-    "coopYsaFeatures": "Bilingüe (ES/EN), navegación con glassmorphism, tokens Material Design 3, layouts bento responsivos, SPA con scroll suave",
-    "melkohDevLabel": "Código Abierto — 04",
-    "melkohDevTitle": "melkoh.dev",
-    "melkohDevDescription": "Este mismo portafolio. React 19, Tailwind CSS 4, i18n, diseño atómico. Código abierto.",
-    "melkohDevAlt": "melkoh.dev — interfaz del sitio web portafolio",
-    "melkohDevTechLabel": "Stack",
-    "melkohDevTechDescription": "React 19, TypeScript, Vite, Tailwind CSS 4, i18next, diseño atómico",
-    "melkohDevFeaturesLabel": "Características",
-    "melkohDevFeatures": "Bilingüe (EN/ES), tokens Material Design 3, grilla bento responsiva, tema claro/oscuro, código abierto",
-    "myWalletLabel": "Código Abierto — 05",
-    "myWalletAlt": "My Wallet — interfaz de la app móvil de seguimiento de gastos sin conexión",
-    "myWalletTitle": "My Wallet",
-    "myWalletSubtitle": "Rastreador de finanzas personales totalmente sin conexión para móvil. Ingresos, gastos y transferencias entre múltiples cuentas y monedas — cada transacción vive localmente en tu dispositivo. Sin cuentas, sin servidores, sin internet.",
-    "myWalletStat": "100%",
-    "myWalletStatLabel": "Sin Conexión",
-    "myWalletStatDescription": "Privacidad por diseño — cada transacción vive en tu dispositivo. SQLite + Drizzle ORM, 33 monedas, transacciones recurrentes, copias de seguridad JSON atómicas."
+  "work": {
+    "title": "Más de mi trabajo"
+  },
+  "panel": {
+    "about": "Sobre {{name}}",
+    "close": "Cerrar {{name}}",
+    "show": "Mostrar: {{caption}}",
+    "screen": "Pantalla {{number}} de la app",
+    "builtWith": "Hecho con",
+    "code": "Ver el código",
+    "onTheWay": "En camino",
+    "needsAccount": "Necesita una cuenta gratuita",
+    "screenshots": "Capturas de pantalla"
+  },
+  "projects": {
+    "snip": {
+      "name": "Snip",
+      "caption": "Edita videos",
+      "shortCaption": "Editor de video",
+      "kind": "Editor de video",
+      "description": "Un pequeño editor de video para trabajos rápidos: corta unos clips, agrega un título o música, y exporta. Todo pasa en el navegador, así que tus archivos nunca salen de tu dispositivo.",
+      "points": [
+        "Línea de tiempo con todas las pistas que necesites",
+        "La música baja sola cuando se oye otra cosa",
+        "Exporta MP4 hasta en 4K",
+        "Funciona sin conexión y sin cuenta"
+      ],
+      "captions": [
+        "Un clip seleccionado en la línea de tiempo",
+        "Tres clips y una canción"
+      ],
+      "open": "Abrir Snip"
+    },
+    "snap": {
+      "name": "Snap",
+      "caption": "Edita imágenes",
+      "shortCaption": "Editor de imágenes",
+      "kind": "Editor de imágenes",
+      "description": "Casi todo lo que se suele hacer con paint.net o Photopea, sin el peso de un programa de estudio completo. Las imágenes se quedan en tu dispositivo y los proyectos se guardan mientras trabajas.",
+      "points": [
+        "Capas con máscaras y 15 modos de fusión",
+        "Seis formas de seleccionar, desde un rectángulo hasta un color",
+        "Clonar, corregir, desenfocar, enfocar y difuminar",
+        "Un historial para volver atrás paso a paso"
+      ],
+      "captions": ["Una imagen abierta con sus capas", "El menú de efectos"],
+      "open": "Abrir Snap"
+    },
+    "games": {
+      "name": "Juegos",
+      "caption": "Juegos de grupo en un solo teléfono",
+      "shortCaption": "Juegos de grupo",
+      "kind": "Juegos de grupo",
+      "description": "Dos juegos para un grupo que comparte un teléfono. En Heads Up adivinas la palabra que tienes en la frente. En Impostor todos conocen la palabra secreta menos un jugador, que tiene que disimular.",
+      "points": [
+        "16 mazos de 50 palabras, compartidos por los dos juegos",
+        "10 idiomas",
+        "Inclina el teléfono para responder, o usa el teclado",
+        "Funciona sin conexión y sin cuenta"
+      ],
+      "captions": [
+        "Elegir un juego",
+        "Los mazos de Heads Up",
+        "Preparar una partida de Impostor"
+      ],
+      "open": "Jugar ahora"
+    },
+    "selfTracker": {
+      "name": "Self Tracker",
+      "caption": "Registra comidas, peso y presión arterial",
+      "shortCaption": "Registro de salud",
+      "kind": "Registro de salud",
+      "description": "Registra lo que comes y cómo estás en unos toques, y mira cómo cambia con el tiempo. Tus registros son privados de tu cuenta.",
+      "points": [
+        "Calorías y macros comparados con tus objetivos",
+        "Un toque registra una comida habitual, y puedes deshacerlo",
+        "Gráficos de peso y presión arterial",
+        "Copia de todos tus datos en un archivo"
+      ],
+      "captions": [
+        "El día, el peso y la presión arterial, con datos de ejemplo"
+      ],
+      "open": "Abrir Self Tracker"
+    },
+    "froggy": {
+      "name": "Froggy",
+      "caption": "En camino",
+      "shortCaption": "En camino",
+      "kind": "Control de gastos, en camino",
+      "description": "La nueva versión de My Wallet, mi app de gastos para el teléfono. Lleva los ingresos, gastos y transferencias de todas tus cuentas, y guarda todo en el teléfono.",
+      "points": [
+        "Cuentas en 33 monedas",
+        "Presupuestos, y un mapa de dónde gastas",
+        "Pagos que se repiten solos",
+        "Copias de seguridad automáticas cada día"
+      ],
+      "captions": ["Inicio, presupuestos y cuentas, con datos de ejemplo"]
+    },
+    "familyTree": {
+      "name": "Árbol familiar",
+      "caption": "En camino",
+      "shortCaption": "En camino",
+      "kind": "Historia familiar, en camino",
+      "description": "Arma tu árbol familiar y compártelo con tus parientes. Los segundos matrimonios, medios hermanos, adopciones y padrastros son casos normales aquí, y el árbol los muestra con claridad.",
+      "points": [
+        "Elige a una persona para seguir sus líneas",
+        "Un retrato dibujado para cada uno, sin necesidad de fotos",
+        "Planeado: recordatorios de cumpleaños y aniversarios",
+        "Planeado: invitar a parientes a editar o ver"
+      ],
+      "captions": ["Las líneas de una persona", "Una familia de ejemplo"]
+    },
+    "mango": {
+      "name": "Billetera Mango",
+      "caption": "Billetera con más de 1 millón de usuarios activos",
+      "shortCaption": "Billetera móvil",
+      "kind": "Mi trabajo de cada día",
+      "description": "Una de las billeteras electrónicas más usadas de Paraguay, para pagos, transferencias y créditos. Soy parte del equipo móvil que desarrolla y mantiene la app.",
+      "points": [
+        "Más de 1 millón de usuarios activos",
+        "Nuevas funciones y mantenimiento en un equipo Scrum",
+        "Módulos nativos para iOS y Android"
+      ],
+      "captions": ["De la página de Google Play"],
+      "open": "Ver en Google Play"
+    },
+    "solveArena": {
+      "name": "Solve Arena",
+      "caption": "Carreras de speedcubing en vivo con amigos",
+      "shortCaption": "Cronómetro de cubos",
+      "kind": "Cronómetro de speedcubing",
+      "description": "Un cronómetro de speedcubing para compartir. Crea una sala, envía el código y compite con tus amigos con las mismas mezclas, o practica por tu cuenta.",
+      "points": [
+        "Salas con un código de 4 caracteres",
+        "Todos los eventos oficiales de la WCA",
+        "Promedios de 5 y de 12, con penalizaciones",
+        "Español e inglés"
+      ],
+      "captions": [
+        "El cronómetro en una computadora",
+        "El cronómetro y el historial en un teléfono"
+      ],
+      "open": "Abrir Solve Arena"
+    },
+    "coopYsa": {
+      "name": "Cooperativa Ysateños",
+      "caption": "Sitio web de una cooperativa paraguaya",
+      "shortCaption": "Sitio web",
+      "kind": "Sitio web freelance",
+      "description": "El sitio web de una cooperativa financiera paraguaya. Tenía que transmitir solidez y confianza, y funcionar igual de bien en español y en inglés.",
+      "points": ["Español e inglés", "Diseñado para teléfonos y computadoras"],
+      "captions": [
+        "La página de inicio en una computadora",
+        "La página de inicio en un teléfono"
+      ],
+      "open": "Visitar el sitio"
+    }
   },
   "experience": {
-    "label": "Historia Profesional",
-    "title": "Experiencia",
-    "description": "Construyendo productos móviles y web de alto impacto en fintech, infraestructura en la nube y empresas — desde billeteras electrónicas hasta plataformas en tiempo real.",
-    "current": "Actual",
-    "months6": "6 Meses",
-    "year1": "1 Año",
-    "internship": "Pasantía",
-    "freelance": "Freelance",
-    "period1": "2025 — Presente",
-    "company1": "Mango",
-    "role1": "Desarrollador Frontend",
-    "role1Item1": "Desarrollando y manteniendo una aplicación móvil React Native para una billetera electrónica con más de 1 millón de usuarios activos.",
-    "role1Item2": "Colaborando en un equipo Scrum para entregar UX de alta calidad con enfoque en rendimiento y escalabilidad.",
-    "role1Item3": "Trabajando con React Native, TypeScript, Redux y módulos nativos iOS/Android.",
-    "period2": "Oct 2024 — Mar 2025",
-    "company2": "Cloudnonic Corp.",
-    "role2": "Desarrollador Full Stack",
-    "role2Item1": "Construyó aplicaciones web responsivas usando React y TypeScript en el frontend.",
-    "role2Item2": "Desarrolló APIs RESTful y servicios backend con Django REST Framework.",
-    "role2Item3": "Trabajó remotamente entregando funcionalidades a través del stack completo para productos de infraestructura en la nube.",
-    "period3": "Oct 2023 — Oct 2024",
-    "company3": "Innovatica",
-    "role3": "Desarrollador Full Stack",
-    "role3Item1": "Desarrolló aplicaciones web con React y servicios backend con Django REST Framework.",
-    "role3Item2": "Construyó y mantuvo aplicaciones móviles multiplataforma usando React Native.",
-    "role3Item3": "Entregó funcionalidades de punta a punta desde diseño hasta despliegue en plataformas web y móvil.",
-    "period4": "Ene 2023 — Mar 2023",
-    "company4": "ITTI Digital",
-    "role4": "Automatización QA",
-    "role4Item1": "Automatizó flujos de trabajo de pruebas y casos de prueba durante una pasantía universitaria en el equipo de QA.",
-    "role4Item2": "Construyó suites de pruebas automatizadas usando Java y Selenium WebDriver.",
-    "role4Item3": "Contribuyó a mejorar la cobertura de pruebas y reducir los ciclos de regresión manual.",
-    "period5": "2022 — Presente",
-    "company5": "Freelance",
-    "role5": "Desarrollador Full Stack",
-    "role5Item1": "Entregando soluciones de punta a punta para clientes en diversas industrias.",
-    "role5Item2": "Construyendo aplicaciones web con React y apps móviles con React Native, respaldadas por Django REST Framework.",
-    "role5Item3": "Stack: React, React Native, TypeScript, Django REST Framework, PostgreSQL."
+    "title": "Dónde trabajé",
+    "mango": {
+      "period": "2025 a hoy",
+      "company": "Mango",
+      "role": "Desarrollador frontend",
+      "summary": "App en React Native para una billetera electrónica con más de 1 millón de usuarios activos."
+    },
+    "cloudnonic": {
+      "period": "Oct 2024 a mar 2025",
+      "company": "Cloudnonic Corp.",
+      "role": "Desarrollador full stack",
+      "summary": "React y Django REST Framework para productos de infraestructura en la nube."
+    },
+    "innovatica": {
+      "period": "Oct 2023 a oct 2024",
+      "company": "Innovatica",
+      "role": "Desarrollador full stack",
+      "summary": "Productos web y móviles, desde el diseño hasta el despliegue."
+    },
+    "itti": {
+      "period": "Ene a mar 2023",
+      "company": "ITTI Digital",
+      "role": "Pasante de automatización QA",
+      "summary": "Pruebas automatizadas en Java y Selenium WebDriver."
+    },
+    "freelance": {
+      "period": "2022 a hoy",
+      "company": "Freelance",
+      "role": "Desarrollador full stack",
+      "summary": "Apps web y móviles para clientes de varios rubros."
+    }
   },
   "about": {
-    "sectionTitle": "Acerca",
-    "title": "La Filosofía de la Restricción Precisa.",
-    "paragraph1": "Creo que cada píxel debe servir un propósito. En una era de ruido digital, el lujo se define por lo que elegimos omitir.",
-    "paragraph2": "Como desarrollador de software, trato el código como ingeniería estructural. No se trata solo de funcionalidad; se trata de la elegancia de la lógica y la longevidad de la arquitectura. Mi trabajo cierra la brecha entre el pensamiento de diseño de alto nivel y la ejecución técnica de bajo nivel.",
-    "focusLabel": "Enfoque",
-    "valuesLabel": "Valores",
-    "focusUiUx": "Ingeniería UI/UX",
-    "focusArchitecture": "Arquitectura de Sistemas",
-    "focusStrategy": "Estrategia de Producto",
-    "valuesIntegrity": "Integridad Estructural",
-    "valuesSilence": "Silencio Visual",
-    "valuesPerformance": "Rendimiento como UX",
-    "stackLabel": "Competencias Clave",
-    "stackTitle": "El Stack Técnico",
-    "stackFrontend": "Frontend & Móvil",
-    "stackBackend": "Backend & Datos",
-    "stackTools": "Herramientas & Flujo",
-    "stackLanguages": "Idiomas",
-    "langEnglish": "Inglés",
-    "langSpanish": "Español",
-    "langJapanese": "Japonés"
+    "title": "Qué hay en la caja de herramientas",
+    "description": "Me gustan las cosas pequeñas y cuidadas: nada en la pantalla sin una razón, y código que se siga entendiendo dentro de unos años.",
+    "toolboxAlt": "Una caja de herramientas roja abierta con un martillo, una llave, un destornillador y un lápiz",
+    "frontend": {
+      "title": "Frontend y móvil",
+      "items": "React, React Native, TypeScript, Tailwind"
+    },
+    "backend": {
+      "title": "Backend y datos",
+      "items": "Python, Django, PostgreSQL"
+    },
+    "tools": {
+      "title": "Herramientas",
+      "items": "Git, Docker, Figma, Postman"
+    },
+    "languages": {
+      "title": "Idiomas",
+      "items": "Inglés, español, japonés"
+    }
   },
   "contact": {
-    "label": "¿Listo para construir?",
-    "title": "Arquitectemos algo permanente.",
-    "email": "contact@melkoh.dev"
-  },
-  "footer": {
-    "copyright": "© {{year}} Melkoh.",
-    "linkedin": "LinkedIn",
-    "github": "GitHub",
-    "instagram": "Instagram"
+    "title": "¿Necesitas algo hecho?"
   }
 }
