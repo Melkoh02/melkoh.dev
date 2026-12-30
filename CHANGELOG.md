@@ -2,6 +2,14 @@
 
 All notable changes to this project are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.2.1] - 2026-12-30
+
+### Fixed
+
+- Froggy's description no longer mentions the app it replaces.
+- Billetera Mango has over 2 million users, not 1 million.
+- The languages list is now English and Spanish.
+
 ## [0.2.0] - 2026-12-30
 
 ### Added
@@ -21,4 +29,5 @@ All notable changes to this project are listed here. The format follows [Keep a 
 - The previous design, with its half-working dark mode and the search and grid buttons that did nothing.
 - The My Wallet and melkoh.dev cards. Froggy, the rework of My Wallet, takes its place.
 
+[0.2.1]: https://github.com/Melkoh02/melkoh.dev/releases/tag/v0.2.1
 [0.2.0]: https://github.com/Melkoh02/melkoh.dev/releases/tag/v0.2.0
