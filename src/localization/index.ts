@@ -46,6 +46,11 @@ const languageDetector: LanguageDetectorModule = {
   },
 };
 
+// Screen readers and translators rely on the language of the page.
+i18n.on("languageChanged", lang => {
+  document.documentElement.lang = lang;
+});
+
 void i18n
   .use(languageDetector)
   .use(initReactI18next)
