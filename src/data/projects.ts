@@ -4,15 +4,15 @@ import coopYsa01 from "../assets/coop_ysa_01.png";
 import coopYsa02 from "../assets/coop_ysa_02.png";
 import familyTree01 from "../assets/family_tree_01.jpg";
 import familyTree02 from "../assets/family_tree_02.jpg";
+import froggy01 from "../assets/froggy_01.jpg";
+import froggy02 from "../assets/froggy_02.jpg";
+import froggy03 from "../assets/froggy_03.jpg";
 import games01 from "../assets/games_01.jpg";
 import games02 from "../assets/games_02.jpg";
 import games03 from "../assets/games_03.jpg";
 import mango01 from "../assets/mango_01.png";
 import mango02 from "../assets/mango_02.png";
 import mango03 from "../assets/mango_03.png";
-import myWallet01 from "../assets/my-wallet_01.png";
-import myWallet02 from "../assets/my-wallet_02.png";
-import myWallet03 from "../assets/my-wallet_03.png";
 import snap01 from "../assets/snap_01.jpg";
 import snap02 from "../assets/snap_02.jpg";
 import snip01 from "../assets/snip_01.jpg";
@@ -111,7 +111,7 @@ export const TOOLS: Project[] = [
     ShelfItem: FroggyObject,
     tint: "#ffe5a8",
     stack: ["React Native", "Expo", "TypeScript", "SQLite", "Drizzle ORM"],
-    gallery: { type: "phones", images: [myWallet02, myWallet01, myWallet03] },
+    gallery: { type: "phones", images: [froggy01, froggy02, froggy03] },
   },
   {
     id: "familyTree",
