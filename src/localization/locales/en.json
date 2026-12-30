@@ -22,7 +22,8 @@
     "code": "See the code",
     "onTheWay": "On the way",
     "needsAccount": "Needs a free account",
-    "screenshots": "Screenshots"
+    "screenshots": "Screenshots",
+    "pictureFailed": "This picture couldn’t be loaded"
   },
   "projects": {
     "snip": {

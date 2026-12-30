@@ -8,7 +8,7 @@ interface ProjectLinksProps {
 }
 
 const BUTTON =
-  "inline-flex min-h-[50px] items-center justify-center gap-2 rounded-[14px] px-[22px] text-lg font-semibold max-sm:flex-auto max-sm:px-3.5 max-sm:text-[17px]";
+  "press group inline-flex min-h-[50px] items-center justify-center gap-2 rounded-[14px] px-[22px] text-lg font-semibold max-sm:flex-auto max-sm:px-3.5 max-sm:text-[17px]";
 
 export default function ProjectLinks({ project }: ProjectLinksProps) {
   const { t } = useTranslation();
@@ -22,10 +22,14 @@ export default function ProjectLinks({ project }: ProjectLinksProps) {
           rel="noopener noreferrer"
           className={`${BUTTON} bg-wall text-white hover:bg-wall-dark`}>
           {t(`projects.${project.id}.open`)}
-          <ArrowIcon />
+          <span className="transition-transform duration-300 ease-spring group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+            <ArrowIcon />
+          </span>
         </a>
       ) : (
-        <strong className={`${BUTTON} bg-gold`}>{t("panel.onTheWay")}</strong>
+        <strong className={`${BUTTON} pointer-events-none bg-gold`}>
+          {t("panel.onTheWay")}
+        </strong>
       )}
       {project.code && (
         <a

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import type { Project } from "../../data/projects";
+import Screenshot from "../atoms/Screenshot";
 
 interface ProjectGalleryProps {
   project: Project;
@@ -25,12 +26,12 @@ export default function ProjectGallery({ project }: ProjectGalleryProps) {
         <div
           className={`${FRAME} flex items-center justify-center gap-[4%] p-4`}
           style={background}>
-          {gallery.images.map((src, i) => (
-            <img
-              key={src}
-              src={src}
+          {gallery.images.map((picture, i) => (
+            <Screenshot
+              key={picture.src}
+              picture={picture}
               alt={t("panel.screen", { number: i + 1 })}
-              className="block h-full max-w-[31%] min-w-0 rounded-[10px] object-contain"
+              className="h-full max-w-[31%] min-w-0 rounded-[10px]"
             />
           ))}
         </div>
@@ -41,27 +42,36 @@ export default function ProjectGallery({ project }: ProjectGalleryProps) {
 
   return (
     <div>
-      <div className={FRAME} style={background}>
-        <img
-          src={gallery.images[current]}
-          alt={captions[current]}
-          className="block h-full w-full object-contain"
-        />
+      <div className={`${FRAME} relative`} style={background}>
+        {gallery.images.map((picture, i) => (
+          <div
+            key={picture.src}
+            aria-hidden={i !== current}
+            className={`absolute inset-0 flex justify-center transition-[opacity,scale] duration-350 ease-glide ${i === current ? "" : "scale-[1.03] opacity-0"}`}>
+            <Screenshot
+              picture={picture}
+              alt={captions[i]}
+              className="h-full max-w-full"
+            />
+          </div>
+        ))}
       </div>
       <div className="mt-3 flex gap-2.5">
-        {gallery.images.map((src, i) => (
+        {gallery.images.map((picture, i) => (
           <button
-            key={src}
+            key={picture.src}
             type="button"
             aria-label={t("panel.show", { caption: captions[i] })}
             aria-pressed={i === current}
             onClick={() => setCurrent(i)}
             style={background}
-            className="h-[65px] w-[104px] cursor-pointer overflow-hidden rounded-[10px] border-3 border-line aria-pressed:border-wall">
-            <img
-              src={src}
+            className="press h-[65px] w-[104px] cursor-pointer overflow-hidden rounded-[10px] border-3 border-line aria-pressed:border-wall">
+            <Screenshot
+              picture={picture}
               alt=""
-              className="block h-full w-full object-cover object-top"
+              fit="object-cover object-top"
+              className="h-full w-full"
+              quiet
             />
           </button>
         ))}

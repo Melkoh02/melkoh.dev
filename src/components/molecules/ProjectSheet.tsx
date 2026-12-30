@@ -25,16 +25,29 @@ export default function ProjectSheet({ project, onClose }: ProjectSheetProps) {
     if (!ref.current?.open) ref.current?.showModal();
   }, []);
 
-  const close = () => ref.current?.close();
+  // Slides out before it really closes. With reduced motion there is no
+  // animation to wait for, so it closes at once.
+  const close = async () => {
+    const dialog = ref.current;
+    if (!dialog?.open || "closing" in dialog.dataset) return;
+    dialog.dataset.closing = "";
+    await Promise.allSettled(dialog.getAnimations().map(a => a.finished));
+    dialog.close();
+  };
 
   return (
     <dialog
       ref={ref}
       aria-label={t("panel.about", { name })}
       onClose={onClose}
+      onCancel={e => {
+        // The Escape key, or the back gesture on Android.
+        e.preventDefault();
+        void close();
+      }}
       onClick={e => {
         // Only the backdrop counts as the dialog itself.
-        if (e.target === e.currentTarget) close();
+        if (e.target === e.currentTarget) void close();
       }}
       className="project-sheet mx-0 mt-auto mb-0 max-h-[92dvh] w-full max-w-none overflow-hidden rounded-t-3xl bg-white text-ink">
       <div className="flex max-h-[92dvh] flex-col">
@@ -47,7 +60,10 @@ export default function ProjectSheet({ project, onClose }: ProjectSheetProps) {
               {t(`projects.${project.id}.kind`)}
             </p>
           </div>
-          <CloseButton label={t("panel.close", { name })} onClick={close} />
+          <CloseButton
+            label={t("panel.close", { name })}
+            onClick={() => void close()}
+          />
         </div>
 
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain pb-6">
