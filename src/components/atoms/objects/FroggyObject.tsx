@@ -53,13 +53,6 @@ export default function FroggyObject() {
         d="M45 186c-18 10-22 34-10 34h42c8-14-8-36-32-34ZM155 186c18 10 22 34 10 34h-42c-8-14 8-36 32-34Z"
         fill="#4c9834"
       />
-      <g transform="translate(100 57)">
-        <g className="part-coin">
-          <path d="M-22 26a22 22 0 1 1 44 0Z" fill="#F0B23C" />
-          <path d="M-13 26a13 13 0 1 1 26 0Z" fill="#ffd77d" />
-        </g>
-      </g>
-      <rect x="76" y="82" width="48" height="6" rx="3" fill="#1F4513" />
     </ShelfObject>
   );
 }
