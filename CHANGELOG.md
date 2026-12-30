@@ -2,6 +2,14 @@
 
 All notable changes to this project are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.3.1] - 2026-12-30
+
+### Fixed
+
+- Froggy no longer has a coin and slot on its head, which made it look like a piggy bank.
+- Kin's portrait stays inside the oval behind it.
+- The Solve Arena cube is colored like a real scrambled cube.
+
 ## [0.3.0] - 2026-12-30
 
 ### Added
@@ -43,6 +51,7 @@ All notable changes to this project are listed here. The format follows [Keep a 
 - The previous design, with its half-working dark mode and the search and grid buttons that did nothing.
 - The My Wallet and melkoh.dev cards. Froggy, the rework of My Wallet, takes its place.
 
+[0.3.1]: https://github.com/Melkoh02/melkoh.dev/releases/tag/v0.3.1
 [0.3.0]: https://github.com/Melkoh02/melkoh.dev/releases/tag/v0.3.0
 [0.2.1]: https://github.com/Melkoh02/melkoh.dev/releases/tag/v0.2.1
 [0.2.0]: https://github.com/Melkoh02/melkoh.dev/releases/tag/v0.2.0
