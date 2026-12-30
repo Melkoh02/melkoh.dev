@@ -99,7 +99,7 @@
       "caption": "En camino",
       "shortCaption": "En camino",
       "kind": "Control de gastos, en camino",
-      "description": "La nueva versión de My Wallet, mi app de gastos para el teléfono. Lleva los ingresos, gastos y transferencias de todas tus cuentas, y guarda todo en el teléfono.",
+      "description": "Una app de gastos para el teléfono. Lleva los ingresos, gastos y transferencias de todas tus cuentas, y guarda todo en el teléfono.",
       "points": [
         "Cuentas en 33 monedas",
         "Presupuestos, y un mapa de dónde gastas",
@@ -124,12 +124,12 @@
     },
     "mango": {
       "name": "Billetera Mango",
-      "caption": "Billetera con más de 1 millón de usuarios activos",
+      "caption": "Billetera con más de 2 millones de usuarios",
       "shortCaption": "Billetera móvil",
       "kind": "Mi trabajo de cada día",
       "description": "Una de las billeteras electrónicas más usadas de Paraguay, para pagos, transferencias y créditos. Soy parte del equipo móvil que desarrolla y mantiene la app.",
       "points": [
-        "Más de 1 millón de usuarios activos",
+        "Más de 2 millones de usuarios",
         "Nuevas funciones y mantenimiento en un equipo Scrum",
         "Módulos nativos para iOS y Android"
       ],
@@ -174,7 +174,7 @@
       "period": "2025 a hoy",
       "company": "Mango",
       "role": "Desarrollador frontend",
-      "summary": "App en React Native para una billetera electrónica con más de 1 millón de usuarios activos."
+      "summary": "App en React Native para una billetera electrónica con más de 2 millones de usuarios."
     },
     "cloudnonic": {
       "period": "Oct 2024 a mar 2025",
@@ -219,7 +219,7 @@
     },
     "languages": {
       "title": "Idiomas",
-      "items": "Inglés, español, japonés"
+      "items": "Inglés y español"
     }
   },
   "contact": {

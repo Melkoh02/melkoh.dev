@@ -94,7 +94,7 @@
       "caption": "On the way",
       "shortCaption": "On the way",
       "kind": "Money tracker, on the way",
-      "description": "The rework of My Wallet, my expense tracker for phones. It keeps track of income, spending and transfers across all your accounts, and stores everything on the phone.",
+      "description": "An expense tracker for phones. It keeps track of income, spending and transfers across all your accounts, and stores everything on the phone.",
       "points": [
         "Accounts in 33 currencies",
         "Budgets, and a map of where you spend",
@@ -119,12 +119,12 @@
     },
     "mango": {
       "name": "Billetera Mango",
-      "caption": "Wallet app with over 1 million active users",
+      "caption": "Wallet app with over 2 million users",
       "shortCaption": "Wallet app",
       "kind": "My day job",
       "description": "One of Paraguay’s most used electronic wallets, for payments, transfers and credit. I’m on the mobile team that builds and maintains the app.",
       "points": [
-        "Over 1 million active users",
+        "Over 2 million users",
         "New features and upkeep in a Scrum team",
         "Native modules for iOS and Android"
       ],
@@ -166,7 +166,7 @@
       "period": "2025 to now",
       "company": "Mango",
       "role": "Frontend developer",
-      "summary": "React Native app for an electronic wallet with over 1 million active users."
+      "summary": "React Native app for an electronic wallet with over 2 million users."
     },
     "cloudnonic": {
       "period": "Oct 2024 to Mar 2025",
@@ -211,7 +211,7 @@
     },
     "languages": {
       "title": "Languages",
-      "items": "English, Spanish, Japanese"
+      "items": "English and Spanish"
     }
   },
   "contact": {
