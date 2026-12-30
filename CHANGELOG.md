@@ -2,6 +2,24 @@
 
 All notable changes to this project are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.4.0] - 2026-12-30
+
+### Added
+
+- Screenshots shimmer while they load and then fade in, and say so if they can't be loaded.
+- Objects drop onto the shelf when the page opens, and the lower sections rise as they scroll into view.
+- Project details slide closed, on phones and on computers.
+
+### Changed
+
+- Opening details, switching projects, pressing buttons, changing pictures and changing the language all move more smoothly.
+- The objects on the shelf move more naturally.
+- Screenshots start loading before the details open, and the heaviest ones are much smaller.
+
+### Fixed
+
+- Details on a phone no longer jump around while the screenshots load.
+
 ## [0.3.1] - 2026-12-30
 
 ### Fixed
@@ -51,6 +69,7 @@ All notable changes to this project are listed here. The format follows [Keep a 
 - The previous design, with its half-working dark mode and the search and grid buttons that did nothing.
 - The My Wallet and melkoh.dev cards. Froggy, the rework of My Wallet, takes its place.
 
+[0.4.0]: https://github.com/Melkoh02/melkoh.dev/releases/tag/v0.4.0
 [0.3.1]: https://github.com/Melkoh02/melkoh.dev/releases/tag/v0.3.1
 [0.3.0]: https://github.com/Melkoh02/melkoh.dev/releases/tag/v0.3.0
 [0.2.1]: https://github.com/Melkoh02/melkoh.dev/releases/tag/v0.2.1
