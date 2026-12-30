@@ -89,7 +89,9 @@
         "Gráficos de peso y presión arterial",
         "Copia de todos tus datos en un archivo"
       ],
-      "captions": ["Un dibujo del resumen del día y los gráficos"],
+      "captions": [
+        "El día, el peso y la presión arterial, con datos de ejemplo"
+      ],
       "open": "Abrir Self Tracker"
     },
     "froggy": {

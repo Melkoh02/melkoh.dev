@@ -19,18 +19,6 @@ export default function ProjectGallery({ project }: ProjectGalleryProps) {
   }) as string[];
   const background = { backgroundColor: tint };
 
-  if (gallery.type === "drawing") {
-    const { Drawing } = gallery;
-    return (
-      <figure>
-        <div className={`${FRAME} grid p-[18px]`} style={background}>
-          <Drawing label={captions[0]} />
-        </div>
-        <figcaption className={CAPTION}>{captions[0]}</figcaption>
-      </figure>
-    );
-  }
-
   if (gallery.type === "phones") {
     return (
       <figure>

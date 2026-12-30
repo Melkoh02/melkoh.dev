@@ -86,7 +86,7 @@
         "Weight and blood pressure charts",
         "Backup of all your data in one file"
       ],
-      "captions": ["A drawing of the daily summary and charts"],
+      "captions": ["Today, weight and blood pressure, with sample data"],
       "open": "Open Self Tracker"
     },
     "froggy": {
