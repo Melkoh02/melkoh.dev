@@ -108,9 +108,6 @@ html:has(.project-sheet[open]) {
 .shelf-object .part-blink {
   animation-name: part-blink;
 }
-.shelf-object .part-coin {
-  animation-name: part-coin;
-}
 .shelf-object .part-rock {
   animation-name: part-rock;
 }
@@ -131,7 +128,6 @@ html:has(.project-sheet[open]) {
 .shelf-object .part-look,
 .shelf-object .part-beat,
 .shelf-object .part-blink,
-.shelf-object .part-coin,
 .shelf-object .part-rock,
 .shelf-object .part-wink,
 .shelf-object .part-leaf,
@@ -224,20 +220,6 @@ html:has(.project-sheet[open]) {
   2%,
   9% {
     transform: none;
-  }
-}
-@keyframes part-coin {
-  0%,
-  8%,
-  14%,
-  100% {
-    transform: none;
-  }
-  4% {
-    transform: translateY(-30px);
-  }
-  11% {
-    transform: translateY(-8px);
   }
 }
 @keyframes part-rock {
