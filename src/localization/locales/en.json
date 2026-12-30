@@ -103,19 +103,24 @@
       ],
       "captions": ["Home, budgets and accounts, with sample data"]
     },
-    "familyTree": {
-      "name": "Family tree",
-      "caption": "On the way",
-      "shortCaption": "On the way",
-      "kind": "Family history, on the way",
-      "description": "Build your family tree and share it with relatives. Remarriage, half-siblings, adoption and step-parents are normal cases here, and the tree shows them clearly.",
+    "kin": {
+      "name": "Kin",
+      "caption": "Family trees",
+      "shortCaption": "Family trees",
+      "kind": "Family tree maker",
+      "description": "See how a whole family fits together. Remarriage, half-siblings, adoption and step-parents are normal cases here, and the tree shows them clearly. Explore the sample families without an account; new accounts aren’t open yet.",
       "points": [
         "Choose a person to follow their lines",
         "A drawn portrait for everyone, so no photos needed",
-        "Planned: birthday and anniversary reminders",
-        "Planned: inviting relatives to edit or view"
+        "Sample families to explore right away",
+        "Planned: birthday and anniversary reminders"
       ],
-      "captions": ["Following one person’s lines", "A sample family"]
+      "captions": [
+        "Following one person’s lines",
+        "A family with several marriages",
+        "Drawing a portrait"
+      ],
+      "open": "Open Kin"
     },
     "mango": {
       "name": "Billetera Mango",

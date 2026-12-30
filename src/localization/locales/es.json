@@ -108,19 +108,24 @@
       ],
       "captions": ["Inicio, presupuestos y cuentas, con datos de ejemplo"]
     },
-    "familyTree": {
-      "name": "Árbol familiar",
-      "caption": "En camino",
-      "shortCaption": "En camino",
-      "kind": "Historia familiar, en camino",
-      "description": "Arma tu árbol familiar y compártelo con tus parientes. Los segundos matrimonios, medios hermanos, adopciones y padrastros son casos normales aquí, y el árbol los muestra con claridad.",
+    "kin": {
+      "name": "Kin",
+      "caption": "Árboles familiares",
+      "shortCaption": "Árboles familiares",
+      "kind": "Creador de árboles familiares",
+      "description": "Mira cómo se conecta toda una familia. Los segundos matrimonios, medios hermanos, adopciones y padrastros son casos normales aquí, y el árbol los muestra con claridad. Explora las familias de ejemplo sin una cuenta; todavía no se pueden crear cuentas nuevas.",
       "points": [
         "Elige a una persona para seguir sus líneas",
         "Un retrato dibujado para cada uno, sin necesidad de fotos",
-        "Planeado: recordatorios de cumpleaños y aniversarios",
-        "Planeado: invitar a parientes a editar o ver"
+        "Familias de ejemplo para explorar enseguida",
+        "Planeado: recordatorios de cumpleaños y aniversarios"
       ],
-      "captions": ["Las líneas de una persona", "Una familia de ejemplo"]
+      "captions": [
+        "Las líneas de una persona",
+        "Una familia con varios matrimonios",
+        "Dibujando un retrato"
+      ],
+      "open": "Abrir Kin"
     },
     "mango": {
       "name": "Billetera Mango",
