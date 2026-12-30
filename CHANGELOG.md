@@ -1,0 +1,24 @@
+# Changelog
+
+All notable changes to this project are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
+
+## [0.2.0] - 2026-12-30
+
+### Added
+
+- A project shelf: Snip, Snap, Games, Self Tracker, Froggy and the family tree stand on it as animated objects, with Billetera Mango, Solve Arena and Cooperativa Ysateños on a second shelf.
+- Project details, with a description, highlights, tech stack, screenshots, and links to open the project or see its code.
+- A phone layout with three objects per shelf, and details in a sheet with screenshots to swipe through.
+- Automatic checks on every pull request and before every deploy.
+
+### Changed
+
+- New look for the whole site, with new text in English and Spanish.
+- Animations stop for people who ask their device for less motion.
+
+### Removed
+
+- The previous design, with its half-working dark mode and the search and grid buttons that did nothing.
+- The My Wallet and melkoh.dev cards. Froggy, the rework of My Wallet, takes its place.
+
+[0.2.0]: https://github.com/Melkoh02/melkoh.dev/releases/tag/v0.2.0
