@@ -10,13 +10,16 @@ export default function Navbar() {
   return (
     <nav
       aria-label={t("nav.label")}
-      className="gutter flex flex-wrap items-center justify-between gap-x-7 gap-y-1 py-3.5">
+      className="gutter flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-3.5">
       <a href="#top" className="py-2.5 text-xl font-bold">
         Melkoh
       </a>
-      <div className="flex flex-wrap items-center gap-x-[clamp(16px,2.2vw,26px)] text-base">
+      <div className="flex flex-wrap items-center gap-x-[clamp(14px,2.2vw,26px)] text-base">
         {SECTIONS.map(id => (
-          <a key={id} href={`#${id}`} className={LINK}>
+          <a
+            key={id}
+            href={`#${id}`}
+            className={`${LINK} ${id === "tools" || id === "work" ? "max-sm:hidden" : ""}`}>
             {t(`nav.${id}`)}
           </a>
         ))}

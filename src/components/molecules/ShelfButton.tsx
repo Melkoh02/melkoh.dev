@@ -7,6 +7,8 @@ interface ShelfButtonProps {
   id: string;
   panelId: string;
   project: Project;
+  /** On a phone the details open in a sheet instead of under the shelf. */
+  isPhone: boolean;
   isOpen: boolean;
   /** Seconds to wait before the object moves, so they take turns. */
   delay: number;
@@ -17,6 +19,7 @@ export default function ShelfButton({
   id,
   panelId,
   project,
+  isPhone,
   isOpen,
   delay,
   onClick,
@@ -28,23 +31,24 @@ export default function ShelfButton({
     <button
       type="button"
       id={id}
-      aria-expanded={isOpen}
-      aria-controls={isOpen ? panelId : undefined}
+      aria-haspopup={isPhone ? "dialog" : undefined}
+      aria-expanded={isPhone ? undefined : isOpen}
+      aria-controls={!isPhone && isOpen ? panelId : undefined}
       onClick={onClick}
       style={{ "--delay": `${delay}s` } as CSSProperties}
       className="shelf-button flex w-full cursor-pointer flex-col text-center text-white">
       <span className="block w-full px-2.5">
         <ShelfItem />
       </span>
-      <span className="block h-4 w-full bg-wood" />
-      <span className="block h-[9px] w-full bg-wood-dark" />
-      <span className="block h-3 w-full bg-wall-dark" />
-      <span className="block w-full px-3.5 pt-2 pb-3.5">
-        <strong className="block text-xl font-bold">
+      <span className="block h-3 w-full bg-wood sm:h-4" />
+      <span className="block h-[7px] w-full sm:h-[9px] bg-wood-dark" />
+      <span className="block h-2 w-full bg-wall-dark sm:h-3" />
+      <span className="block w-full px-1 pt-2 sm:px-3.5 sm:pb-3.5">
+        <strong className="block text-[17px] leading-[1.2] font-bold sm:text-xl sm:leading-normal">
           {t(`projects.${project.id}.name`)}
         </strong>
-        <span className="mt-0.5 block text-[15px] leading-[1.4] text-[#d7e1f8]">
-          {t(`projects.${project.id}.caption`)}
+        <span className="mt-0.5 block text-[15px] leading-[1.25] text-[#d7e1f8] sm:leading-[1.4]">
+          {t(`projects.${project.id}.${isPhone ? "shortCaption" : "caption"}`)}
         </span>
       </span>
       <svg
@@ -52,7 +56,7 @@ export default function ShelfButton({
         width="40"
         height="20"
         aria-hidden="true"
-        className="mx-auto mt-auto block flex-none">
+        className="mx-auto mt-auto hidden flex-none sm:block">
         {isOpen ? (
           <path d="M2 20L20 2L38 20Z" fill="#fff" />
         ) : (

@@ -4,7 +4,7 @@ export default function HeroSection() {
   const { t } = useTranslation();
 
   return (
-    <header className="gutter flex flex-wrap items-end justify-between gap-x-12 gap-y-[18px] pt-[clamp(28px,4vw,56px)]">
+    <header className="gutter flex flex-wrap items-end justify-between gap-x-12 gap-y-3 sm:gap-y-[18px] pt-[clamp(16px,4vw,56px)]">
       <h1 className="max-w-[720px] flex-[1_1_min(520px,100%)] text-[clamp(38px,5.4vw,70px)] leading-[1.02] font-semibold tracking-[-0.025em]">
         {t("hero.title")}
       </h1>

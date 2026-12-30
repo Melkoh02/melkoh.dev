@@ -21,12 +21,14 @@
     "builtWith": "Built with",
     "code": "See the code",
     "onTheWay": "On the way",
-    "needsAccount": "Needs a free account"
+    "needsAccount": "Needs a free account",
+    "screenshots": "Screenshots"
   },
   "projects": {
     "snip": {
       "name": "Snip",
       "caption": "Edit videos",
+      "shortCaption": "Video editor",
       "kind": "Video editor",
       "description": "A small video editor for quick jobs: cut a few clips, add a title or some music, and export. Everything happens in the browser, so your files never leave your device.",
       "points": [
@@ -41,6 +43,7 @@
     "snap": {
       "name": "Snap",
       "caption": "Edit pictures",
+      "shortCaption": "Image editor",
       "kind": "Image editor",
       "description": "Most of what people open paint.net or Photopea for, without the weight of a full studio program. Pictures stay on your device, and projects are saved as you work.",
       "points": [
@@ -55,6 +58,7 @@
     "games": {
       "name": "Games",
       "caption": "Party games on one phone",
+      "shortCaption": "Party games",
       "kind": "Party games",
       "description": "Two games for a group sharing one phone. In Heads Up you guess the word on your forehead. In Impostor everyone knows the secret word except one player, who has to bluff.",
       "points": [
@@ -73,6 +77,7 @@
     "selfTracker": {
       "name": "Self Tracker",
       "caption": "Log food, weight and blood pressure",
+      "shortCaption": "Health log",
       "kind": "Health log",
       "description": "Log what you eat and how you are doing in a few taps, and see how it changes over time. Your logs are private to your account.",
       "points": [
@@ -87,6 +92,7 @@
     "froggy": {
       "name": "Froggy",
       "caption": "On the way",
+      "shortCaption": "On the way",
       "kind": "Money tracker, on the way",
       "description": "The rework of My Wallet, my expense tracker for phones. It keeps track of income, spending and transfers across all your accounts, and stores everything on the phone.",
       "points": [
@@ -100,6 +106,7 @@
     "familyTree": {
       "name": "Family tree",
       "caption": "On the way",
+      "shortCaption": "On the way",
       "kind": "Family history, on the way",
       "description": "Build your family tree and share it with relatives. Remarriage, half-siblings, adoption and step-parents are normal cases here, and the tree shows them clearly.",
       "points": [
@@ -113,6 +120,7 @@
     "mango": {
       "name": "Billetera Mango",
       "caption": "Wallet app with over 1 million active users",
+      "shortCaption": "Wallet app",
       "kind": "My day job",
       "description": "One of Paraguay’s most used electronic wallets, for payments, transfers and credit. I’m on the mobile team that builds and maintains the app.",
       "points": [
@@ -126,6 +134,7 @@
     "solveArena": {
       "name": "Solve Arena",
       "caption": "Live speedcubing races with friends",
+      "shortCaption": "Speedcube timer",
       "kind": "Speedcube timer",
       "description": "A speedcube timer you can share. Create a room, send the code, and race your friends on the same scrambles, or practise alone.",
       "points": [
@@ -143,6 +152,7 @@
     "coopYsa": {
       "name": "Cooperativa Ysateños",
       "caption": "Website for a Paraguayan cooperative",
+      "shortCaption": "Freelance website",
       "kind": "Freelance website",
       "description": "The website of a Paraguayan financial cooperative. It had to feel established and trustworthy, and work equally well in Spanish and English.",
       "points": ["Spanish and English", "Designed for phones and computers"],

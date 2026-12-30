@@ -6,7 +6,7 @@ Melkoh's portfolio, and the home of their tools, built with React 19, TypeScript
 
 - **Project shelf**: every tool and project is a small animated object on a shelf
 - **Project details**: choosing an object opens its description, tech stack, screenshots and links right below it
-- **Responsive**: six objects per shelf on a computer, two on a phone
+- **Made for phones too**: three objects per shelf, and details in a sheet with screenshots to swipe through
 - **English and Spanish**: follows the browser's language, with a switch in the header
 - **Reduced motion**: nothing moves for people who ask their device for less motion
 
@@ -68,15 +68,21 @@ src/
 ├── components/
 │   ├── atoms/
 │   │   ├── objects/           # Drawn objects, one file each
+│   │   ├── CloseButton.tsx
 │   │   ├── icons.tsx
 │   │   └── SectionTitle.tsx
 │   ├── molecules/
 │   │   ├── ProjectGallery.tsx # Screenshots in a project panel
-│   │   ├── ProjectPanel.tsx   # Details of one project
+│   │   ├── ProjectPanel.tsx   # Details of one project, under the shelf
+│   │   ├── ProjectSheet.tsx   # The same details on a phone
+│   │   ├── ProjectDetails.tsx # Text and stack, shared by both
+│   │   ├── ProjectLinks.tsx   # Open and code buttons, shared by both
+│   │   ├── ScreenshotStrip.tsx # Screenshots to swipe through
 │   │   └── ShelfButton.tsx    # Object, shelf and name
 │   └── organisms/          # Page sections; ProjectShelves opens the panels
 ├── data/
 │   └── projects.ts         # Projects, their stacks, links and screenshots
+├── lib/hooks/              # useMediaQuery
 ├── localization/           # i18next setup and en/es texts
 ├── pages/                  # Router and home page
 ├── index.css               # Tailwind theme and object animations

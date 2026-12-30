@@ -47,8 +47,11 @@
   transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
 }
 
-.shelf-button:hover .shelf-object {
-  transform: translateY(-8px) rotate(-2deg);
+/* Not on touch screens, where the last tapped object would stay lifted. */
+@media (hover: hover) {
+  .shelf-button:hover .shelf-object {
+    transform: translateY(-8px) rotate(-2deg);
+  }
 }
 
 .shelf-button[aria-expanded="true"] .shelf-object {
@@ -57,6 +60,24 @@
 
 .project-panel {
   animation: panel-rise 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.project-sheet {
+  animation: sheet-rise 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.project-sheet::backdrop {
+  background: rgb(13 26 58 / 0.6);
+}
+
+html:has(.project-sheet[open]) {
+  overflow: hidden;
+}
+
+@keyframes sheet-rise {
+  from {
+    transform: translateY(100%);
+  }
 }
 
 @keyframes panel-rise {

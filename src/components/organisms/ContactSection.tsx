@@ -15,7 +15,7 @@ export default function ContactSection() {
   return (
     <footer
       id="contact"
-      className="gutter flex flex-wrap items-end justify-between gap-x-12 gap-y-6 bg-wall-dark pt-20 pb-8">
+      className="gutter flex flex-wrap items-end justify-between gap-x-12 gap-y-6 bg-wall-dark pt-14 pb-8 sm:pt-20">
       <div>
         <SectionTitle>{t("contact.title")}</SectionTitle>
         <a

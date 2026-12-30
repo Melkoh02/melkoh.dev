@@ -21,12 +21,14 @@
     "builtWith": "Hecho con",
     "code": "Ver el código",
     "onTheWay": "En camino",
-    "needsAccount": "Necesita una cuenta gratuita"
+    "needsAccount": "Necesita una cuenta gratuita",
+    "screenshots": "Capturas de pantalla"
   },
   "projects": {
     "snip": {
       "name": "Snip",
       "caption": "Edita videos",
+      "shortCaption": "Editor de video",
       "kind": "Editor de video",
       "description": "Un pequeño editor de video para trabajos rápidos: corta unos clips, agrega un título o música, y exporta. Todo pasa en el navegador, así que tus archivos nunca salen de tu dispositivo.",
       "points": [
@@ -44,6 +46,7 @@
     "snap": {
       "name": "Snap",
       "caption": "Edita imágenes",
+      "shortCaption": "Editor de imágenes",
       "kind": "Editor de imágenes",
       "description": "Casi todo lo que se suele hacer con paint.net o Photopea, sin el peso de un programa de estudio completo. Las imágenes se quedan en tu dispositivo y los proyectos se guardan mientras trabajas.",
       "points": [
@@ -58,6 +61,7 @@
     "games": {
       "name": "Juegos",
       "caption": "Juegos de grupo en un solo teléfono",
+      "shortCaption": "Juegos de grupo",
       "kind": "Juegos de grupo",
       "description": "Dos juegos para un grupo que comparte un teléfono. En Heads Up adivinas la palabra que tienes en la frente. En Impostor todos conocen la palabra secreta menos un jugador, que tiene que disimular.",
       "points": [
@@ -76,6 +80,7 @@
     "selfTracker": {
       "name": "Self Tracker",
       "caption": "Registra comidas, peso y presión arterial",
+      "shortCaption": "Registro de salud",
       "kind": "Registro de salud",
       "description": "Registra lo que comes y cómo estás en unos toques, y mira cómo cambia con el tiempo. Tus registros son privados de tu cuenta.",
       "points": [
@@ -90,6 +95,7 @@
     "froggy": {
       "name": "Froggy",
       "caption": "En camino",
+      "shortCaption": "En camino",
       "kind": "Control de gastos, en camino",
       "description": "La nueva versión de My Wallet, mi app de gastos para el teléfono. Lleva los ingresos, gastos y transferencias de todas tus cuentas, y guarda todo en el teléfono.",
       "points": [
@@ -103,6 +109,7 @@
     "familyTree": {
       "name": "Árbol familiar",
       "caption": "En camino",
+      "shortCaption": "En camino",
       "kind": "Historia familiar, en camino",
       "description": "Arma tu árbol familiar y compártelo con tus parientes. Los segundos matrimonios, medios hermanos, adopciones y padrastros son casos normales aquí, y el árbol los muestra con claridad.",
       "points": [
@@ -116,6 +123,7 @@
     "mango": {
       "name": "Billetera Mango",
       "caption": "Billetera con más de 1 millón de usuarios activos",
+      "shortCaption": "Billetera móvil",
       "kind": "Mi trabajo de cada día",
       "description": "Una de las billeteras electrónicas más usadas de Paraguay, para pagos, transferencias y créditos. Soy parte del equipo móvil que desarrolla y mantiene la app.",
       "points": [
@@ -129,6 +137,7 @@
     "solveArena": {
       "name": "Solve Arena",
       "caption": "Carreras de speedcubing en vivo con amigos",
+      "shortCaption": "Cronómetro de cubos",
       "kind": "Cronómetro de speedcubing",
       "description": "Un cronómetro de speedcubing para compartir. Crea una sala, envía el código y compite con tus amigos con las mismas mezclas, o practica por tu cuenta.",
       "points": [
@@ -146,6 +155,7 @@
     "coopYsa": {
       "name": "Cooperativa Ysateños",
       "caption": "Sitio web de una cooperativa paraguaya",
+      "shortCaption": "Sitio web",
       "kind": "Sitio web freelance",
       "description": "El sitio web de una cooperativa financiera paraguaya. Tenía que transmitir solidez y confianza, y funcionar igual de bien en español y en inglés.",
       "points": ["Español e inglés", "Diseñado para teléfonos y computadoras"],

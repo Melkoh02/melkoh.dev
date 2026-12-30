@@ -2,16 +2,21 @@ import { Fragment, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { TOOLS, WORK, type Project } from "../../data/projects";
+import useMediaQuery from "../../lib/hooks/useMediaQuery";
 import SectionTitle from "../atoms/SectionTitle";
 import ProjectPanel from "../molecules/ProjectPanel";
+import ProjectSheet from "../molecules/ProjectSheet";
 import ShelfButton from "../molecules/ShelfButton";
 
 const MARGIN = 16;
+// Phones, upright or on their side.
+const PHONE = "(max-width: 639px), (max-height: 500px)";
 const buttonId = (id: string) => `shelf-${id}`;
 const panelId = (id: string) => `panel-${id}`;
 
 export default function ProjectShelves() {
   const { t } = useTranslation();
+  const isPhone = useMediaQuery(PHONE);
   const [openId, setOpenId] = useState<string | null>(null);
   const panelRef = useRef<HTMLElement>(null);
   const tapped = useRef<{ button: HTMLElement; top: number } | null>(null);
@@ -37,6 +42,8 @@ export default function ProjectShelves() {
     if (distance > 0) window.scrollBy({ top: distance });
   }, [openId]);
 
+  const openProject = [...TOOLS, ...WORK].find(({ id }) => id === openId);
+
   const toggle = (id: string) => {
     const button = document.getElementById(buttonId(id));
     if (button) {
@@ -51,18 +58,19 @@ export default function ProjectShelves() {
   };
 
   const renderShelf = (projects: Project[], columns: string, start: number) => (
-    <div className={`grid grid-flow-dense ${columns}`}>
+    <div className={`grid grid-flow-dense max-sm:gap-y-7 ${columns}`}>
       {projects.map((project, i) => (
         <Fragment key={project.id}>
           <ShelfButton
             id={buttonId(project.id)}
             panelId={panelId(project.id)}
             project={project}
+            isPhone={isPhone}
             isOpen={openId === project.id}
             delay={start + i * 1.4}
             onClick={() => toggle(project.id)}
           />
-          {openId === project.id && (
+          {!isPhone && openId === project.id && (
             <ProjectPanel
               ref={panelRef}
               id={panelId(project.id)}
@@ -80,15 +88,26 @@ export default function ProjectShelves() {
       <section
         id="tools"
         aria-label={t("nav.tools")}
-        className="pt-[clamp(36px,5vw,72px)]">
-        {renderShelf(TOOLS, "grid-cols-2 sm:grid-cols-3 lg:grid-cols-6", 0)}
+        className="pt-[clamp(28px,5vw,72px)]">
+        {renderShelf(
+          TOOLS,
+          "grid-cols-3 lg:grid-cols-6 sm:[@media(max-height:500px)]:grid-cols-6",
+          0,
+        )}
       </section>
-      <section id="work" className="pt-12 pb-7">
-        <div className="gutter pb-11">
+      <section id="work" className="pt-12 pb-7 max-sm:pb-12">
+        <div className="gutter pb-7 sm:pb-11">
           <SectionTitle>{t("work.title")}</SectionTitle>
         </div>
-        {renderShelf(WORK, "grid-cols-1 sm:grid-cols-3", 0.7)}
+        {renderShelf(WORK, "grid-cols-3", 0.7)}
       </section>
+      {isPhone && openProject && (
+        <ProjectSheet
+          key={openProject.id}
+          project={openProject}
+          onClose={() => setOpenId(null)}
+        />
+      )}
     </>
   );
 }

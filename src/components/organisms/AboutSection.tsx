@@ -11,10 +11,10 @@ export default function AboutSection() {
   return (
     <section
       id="about"
-      className="gutter grid grid-cols-[repeat(auto-fit,minmax(min(100%,380px),1fr))] items-center gap-x-[72px] gap-y-10 bg-sky py-[72px] text-ink">
+      className="gutter grid grid-cols-[repeat(auto-fit,minmax(min(100%,380px),1fr))] items-center gap-x-[72px] gap-y-8 bg-sky py-14 sm:py-[72px] text-ink">
       <Toolbox
         label={t("about.toolboxAlt")}
-        className="mx-auto block w-full max-w-[480px]"
+        className="mx-auto block w-full max-w-[280px] sm:max-w-[480px]"
       />
       <div>
         <SectionTitle>{t("about.title")}</SectionTitle>
