@@ -82,7 +82,7 @@ src/
 │   └── organisms/          # Page sections; ProjectShelves opens the panels
 ├── data/
 │   └── projects.ts         # Projects, their stacks, links and screenshots
-├── lib/hooks/              # useMediaQuery
+├── lib/                    # Picture preloading, reduced motion, useMediaQuery
 ├── localization/           # i18next setup and en/es texts
 ├── pages/                  # Router and home page
 ├── index.css               # Tailwind theme and object animations
@@ -93,7 +93,7 @@ src/
 
 1. Draw its object in `src/components/atoms/objects/`, on the 200 by 220 frame of `ShelfObject`
 2. Add it to `TOOLS` or `WORK` in `src/data/projects.ts`. Without a `url` it shows as on the way; add `code` only for public repositories
-3. Add its text under `projects.<id>` in both locale files, with one caption per screenshot, or a single one for `phones` galleries
+3. Add its text under `projects.<id>` in both locale files, with one caption per screenshot, or a single one for `phones` galleries. Every picture needs its size, which holds its place while it loads
 
 ## Adding a New Language
 

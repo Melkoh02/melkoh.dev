@@ -1,11 +1,25 @@
 import { useTranslation } from "react-i18next";
 
+import prefersReducedMotion from "../../lib/prefersReducedMotion";
+
 const SECTIONS = ["tools", "work", "about", "contact"] as const;
-const LINK = "py-2.5 underline-offset-4 hover:underline";
+const LINK =
+  "py-2.5 underline decoration-transparent underline-offset-8 transition-[text-decoration-color,text-underline-offset] duration-300 ease-spring hover:decoration-current hover:underline-offset-4";
 
 export default function Navbar() {
   const { t, i18n } = useTranslation();
   const other = i18n.resolvedLanguage === "es" ? "en" : "es";
+
+  // All the text changes at once, so let it fade in.
+  const changeLanguage = () => {
+    void i18n.changeLanguage(other);
+    document
+      .getElementById("top")
+      ?.animate([{ opacity: 0.2 }, { opacity: 1 }], {
+        duration: prefersReducedMotion() ? 0 : 400,
+        easing: "ease-out",
+      });
+  };
 
   return (
     <nav
@@ -26,7 +40,7 @@ export default function Navbar() {
         <button
           type="button"
           lang={other}
-          onClick={() => void i18n.changeLanguage(other)}
+          onClick={changeLanguage}
           className="cursor-pointer py-2.5 underline underline-offset-4">
           {other === "es" ? "Español" : "English"}
         </button>

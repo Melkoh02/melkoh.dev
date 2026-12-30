@@ -20,7 +20,7 @@ export default function ContactSection() {
         <SectionTitle>{t("contact.title")}</SectionTitle>
         <a
           href={`mailto:${EMAIL}`}
-          className="mt-6 inline-flex min-h-[54px] items-center rounded-[14px] bg-gold px-[26px] text-xl font-semibold text-ink hover:bg-white">
+          className="press mt-6 inline-flex min-h-[54px] items-center rounded-[14px] bg-gold px-[26px] text-xl font-semibold text-ink hover:bg-white">
           {EMAIL}
         </a>
       </div>
@@ -31,7 +31,7 @@ export default function ContactSection() {
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            className="py-2.5 underline underline-offset-4">
+            className="py-2.5 underline underline-offset-4 transition-[text-underline-offset] duration-300 ease-spring hover:underline-offset-8">
             {label}
           </a>
         ))}

@@ -11,7 +11,7 @@ export default function CloseButton({ label, onClick }: CloseButtonProps) {
       type="button"
       onClick={onClick}
       aria-label={label}
-      className="grid size-12 flex-none cursor-pointer place-items-center rounded-[14px] bg-chip hover:bg-line">
+      className="press grid size-12 flex-none cursor-pointer place-items-center rounded-[14px] bg-chip hover:bg-line">
       <CloseIcon />
     </button>
   );

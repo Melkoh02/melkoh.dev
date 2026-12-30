@@ -13,6 +13,10 @@
   --color-gold: #f0bd7c;
   --color-wood: #e3ab68;
   --color-wood-dark: #b97c3e;
+
+  /* Glide slows down into place. Spring goes a little past it and comes back. */
+  --ease-glide: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.3, 1.6, 0.5, 1);
 }
 
 @utility gutter {
@@ -39,12 +43,88 @@
   }
 }
 
+/* Buttons give a little under the finger, and spring back. */
+@utility press {
+  transition:
+    background-color 0.2s ease-out,
+    border-color 0.2s ease-out,
+    scale 0.3s var(--ease-spring);
+
+  &:active {
+    scale: 0.95;
+  }
+}
+
+/* Opening of the page. --i makes the parts follow each other. */
+.rise {
+  animation: rise 0.7s var(--ease-glide) calc(var(--i, 0) * 0.1s) backwards;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+/* Further down, parts rise as they scroll into view, where browsers can. */
+@supports (animation-timeline: view()) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: rise auto ease-out both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--i, 0) * 20px) entry
+        calc(var(--i, 0) * 20px + 140px);
+    }
+  }
+}
+
+/* Stands in for a picture while it loads. */
+.skeleton::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 20%,
+    rgb(255 255 255 / 0.75) 50%,
+    transparent 80%
+  );
+  transform: translateX(-100%);
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
 /* The object lifts when pointed at, and stays bigger while its panel is open. */
 .shelf-object {
   overflow: visible;
   clip-path: inset(-80px -80px 0 -80px);
   transform-origin: 50% 100%;
-  transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
+  transition: transform 0.4s var(--ease-spring);
+  animation: land 0.75s calc(0.1s + var(--delay, 0s) * 0.05) backwards;
+}
+
+/* Objects drop onto the shelf when the page opens. */
+@keyframes land {
+  0% {
+    opacity: 0;
+    transform: translateY(-64px);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5);
+  }
+  45% {
+    opacity: 1;
+    transform: translateY(0) scale(1.05, 0.93);
+    animation-timing-function: ease-out;
+  }
+  70% {
+    transform: translateY(-7px) scale(0.99, 1.02);
+    animation-timing-function: ease-in;
+  }
 }
 
 /* Not on touch screens, where the last tapped object would stay lifted. */
@@ -58,16 +138,46 @@
   transform: scale(1.12);
 }
 
-.project-panel {
-  animation: panel-rise 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+.shelf-button:active .shelf-object {
+  transform: scale(0.94);
 }
 
+/* The arrow under the name gives way to the tip of the open panel. */
+.shelf-pointer,
+.shelf-chevron {
+  transition:
+    transform 0.35s var(--ease-glide),
+    opacity 0.2s ease-out;
+}
+.shelf-button:not([aria-expanded="true"]) .shelf-pointer {
+  transform: translateY(20px);
+}
+.shelf-button[aria-expanded="true"] .shelf-chevron {
+  transform: translateY(8px);
+  opacity: 0;
+}
+
+.project-panel {
+  animation: panel-rise 0.5s cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+
+/* The shadow is more sheet, to fill the gap below when it overshoots. */
 .project-sheet {
-  animation: sheet-rise 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  box-shadow: 0 40px 0 #fff;
+  animation: sheet-rise 0.45s cubic-bezier(0.25, 1.12, 0.4, 1);
 }
 
 .project-sheet::backdrop {
   background: rgb(13 26 58 / 0.6);
+  animation: fade-in 0.3s ease-out;
+}
+
+.project-sheet[data-closing] {
+  animation: sheet-fall 0.24s cubic-bezier(0.4, 0, 0.9, 0.6) forwards;
+}
+
+.project-sheet[data-closing]::backdrop {
+  animation: fade-out 0.24s ease-in forwards;
 }
 
 html:has(.project-sheet[open]) {
@@ -80,9 +190,28 @@ html:has(.project-sheet[open]) {
   }
 }
 
+@keyframes sheet-fall {
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
 @keyframes panel-rise {
   from {
-    transform: translateY(24px);
+    opacity: 0;
+    transform: translateY(28px);
   }
 }
 
@@ -91,7 +220,8 @@ html:has(.project-sheet[open]) {
  * of a shared 9 second loop, and --delay makes the objects take turns.
  */
 .shelf-object [class^="part-"] {
-  animation: 9s cubic-bezier(0.4, 0, 0.3, 1) var(--delay, 0s) infinite;
+  animation: 9s cubic-bezier(0.4, 0, 0.3, 1) calc(var(--delay, 0s) + 1.2s)
+    infinite;
 }
 .shelf-object .part-clap {
   animation-name: part-clap;
@@ -162,15 +292,32 @@ html:has(.project-sheet[open]) {
   transform-origin: 102px 24px;
 }
 @keyframes part-clap {
-  4%,
-  10% {
-    transform: rotate(14deg);
-  }
   0%,
-  7%,
-  14%,
+  17%,
   100% {
     transform: none;
+  }
+  1.5%,
+  6.5% {
+    transform: rotate(-5deg);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5);
+  }
+  3%,
+  8% {
+    transform: rotate(14deg);
+    animation-timing-function: ease-out;
+  }
+  3.8%,
+  8.8% {
+    transform: rotate(10deg);
+    animation-timing-function: ease-in;
+  }
+  4.6%,
+  9.6% {
+    transform: rotate(14deg);
+  }
+  14% {
+    transform: rotate(-3deg);
   }
 }
 @keyframes part-flash {
@@ -202,9 +349,17 @@ html:has(.project-sheet[open]) {
 }
 @keyframes part-beat {
   0% {
+    stroke-dashoffset: 0;
+    animation-timing-function: ease-in;
+  }
+  4% {
+    stroke-dashoffset: -100;
+    animation-timing-function: step-end;
+  }
+  4.5% {
     stroke-dashoffset: 100;
   }
-  14%,
+  16%,
   100% {
     stroke-dashoffset: 0;
   }
@@ -223,16 +378,33 @@ html:has(.project-sheet[open]) {
   }
 }
 @keyframes part-rock {
-  0%,
-  14%,
+  0% {
+    transform: none;
+    animation-timing-function: ease-out;
+  }
+  3.5% {
+    transform: rotate(-5deg);
+    animation-timing-function: ease-in;
+  }
+  6.5% {
+    transform: none;
+    animation-timing-function: ease-out;
+  }
+  8.5% {
+    transform: rotate(-2deg);
+    animation-timing-function: ease-in;
+  }
+  10.5% {
+    transform: none;
+    animation-timing-function: ease-out;
+  }
+  11.5% {
+    transform: rotate(-0.6deg);
+    animation-timing-function: ease-in;
+  }
+  12.5%,
   100% {
     transform: none;
-  }
-  4% {
-    transform: rotate(-4deg);
-  }
-  9% {
-    transform: rotate(1.5deg);
   }
 }
 @keyframes part-wink {
@@ -249,42 +421,66 @@ html:has(.project-sheet[open]) {
 }
 @keyframes part-leaf {
   0%,
-  14%,
+  17%,
   100% {
     transform: none;
   }
   4% {
     transform: rotate(16deg);
   }
-  9% {
+  8% {
     transform: rotate(-9deg);
+  }
+  11.5% {
+    transform: rotate(5deg);
+  }
+  14.5% {
+    transform: rotate(-2deg);
   }
 }
 @keyframes part-hop {
   0%,
-  8%,
-  14%,
+  12.5%,
   100% {
-    transform: none;
+    transform: translateY(0) rotate(0deg) scale(1, 1);
   }
-  4% {
-    transform: translateY(-24px) rotate(7deg);
+  1.8% {
+    transform: translateY(0) rotate(0deg) scale(1.06, 0.92);
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);
+  }
+  4.8% {
+    transform: translateY(-24px) rotate(7deg) scale(0.98, 1.02);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
+  }
+  7.6% {
+    transform: translateY(0) rotate(0deg) scale(1.05, 0.94);
+    animation-timing-function: ease-out;
+  }
+  9.4% {
+    transform: translateY(-6px) rotate(0deg) scale(1, 1);
+    animation-timing-function: ease-in;
   }
   11% {
-    transform: translateY(-6px);
+    transform: translateY(0) rotate(0deg) scale(1.02, 0.98);
   }
 }
 @keyframes part-flag {
   0%,
-  14%,
+  17%,
   100% {
-    transform: none;
+    transform: skewY(0deg) scaleX(1);
   }
   4% {
     transform: skewY(9deg) scaleX(0.88);
   }
-  9% {
-    transform: skewY(-7deg);
+  8% {
+    transform: skewY(-7deg) scaleX(1);
+  }
+  11.5% {
+    transform: skewY(4deg) scaleX(0.95);
+  }
+  14.5% {
+    transform: skewY(-2deg) scaleX(1);
   }
 }
 
@@ -295,7 +491,8 @@ html:has(.project-sheet[open]) {
 
   *,
   *::before,
-  *::after {
+  *::after,
+  ::backdrop {
     animation: none !important;
     transition: none !important;
   }

@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 
 import type { Project } from "../../data/projects";
+import preloadPictures from "../../lib/preloadPictures";
 
 interface ShelfButtonProps {
   id: string;
@@ -35,6 +36,12 @@ export default function ShelfButton({
       aria-expanded={isPhone ? undefined : isOpen}
       aria-controls={!isPhone && isOpen ? panelId : undefined}
       onClick={onClick}
+      onPointerEnter={e => {
+        // A finger also "enters" what it scrolls past, so wait for its tap.
+        if (e.pointerType === "mouse") preloadPictures(project);
+      }}
+      onPointerDown={() => preloadPictures(project)}
+      onFocus={() => preloadPictures(project)}
       style={{ "--delay": `${delay}s` } as CSSProperties}
       className="shelf-button flex w-full cursor-pointer flex-col text-center text-white">
       <span className="block w-full px-2.5">
@@ -57,18 +64,16 @@ export default function ShelfButton({
         height="20"
         aria-hidden="true"
         className="mx-auto mt-auto hidden flex-none sm:block">
-        {isOpen ? (
-          <path d="M2 20L20 2L38 20Z" fill="#fff" />
-        ) : (
-          <path
-            d="M13 5l7 7 7-7"
-            fill="none"
-            stroke="#f0bd7c"
-            strokeWidth="3"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        )}
+        <path className="shelf-pointer" d="M2 20L20 2L38 20Z" fill="#fff" />
+        <path
+          className="shelf-chevron"
+          d="M13 5l7 7 7-7"
+          fill="none"
+          stroke="#f0bd7c"
+          strokeWidth="3"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
       </svg>
     </button>
   );

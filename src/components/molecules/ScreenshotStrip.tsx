@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 
 import type { Project } from "../../data/projects";
+import Screenshot from "../atoms/Screenshot";
 
 interface ScreenshotStripProps {
   project: Project;
@@ -22,13 +23,19 @@ export default function ScreenshotStrip({ project }: ScreenshotStripProps) {
         role="group"
         aria-label={t("panel.screenshots")}
         tabIndex={0}
-        className="flex snap-x snap-mandatory scroll-px-[18px] gap-3 overflow-x-auto px-[18px] [scrollbar-width:none]">
-        {gallery.images.map((src, i) => (
-          <figure key={src} className="w-min flex-none snap-start">
-            <img
-              src={src}
+        className={`flex snap-x snap-mandatory scroll-px-[18px] gap-3 overflow-x-auto px-[18px] [scrollbar-width:none] ${isPhones ? "[--height:min(46dvh,380px)]" : "[--height:min(54vw,50dvh,320px)]"}`}>
+        {gallery.images.map((picture, i) => (
+          <figure
+            key={picture.src}
+            // Known before the picture loads, so nothing moves when it does.
+            style={{
+              width: `calc(var(--height) * ${picture.width / picture.height})`,
+            }}
+            className="flex-none snap-start">
+            <Screenshot
+              picture={picture}
               alt={isPhones ? t("panel.screen", { number: i + 1 }) : ""}
-              className={`block w-auto max-w-none rounded-xl border border-line ${isPhones ? "h-[min(46dvh,380px)]" : "h-[min(54vw,50dvh,320px)]"}`}
+              className="rounded-xl border border-line"
             />
             {!isPhones && (
               <figcaption className="mt-2 text-[15px] leading-[1.35] text-muted">

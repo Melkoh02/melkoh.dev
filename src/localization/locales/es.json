@@ -22,7 +22,8 @@
     "code": "Ver el código",
     "onTheWay": "En camino",
     "needsAccount": "Necesita una cuenta gratuita",
-    "screenshots": "Capturas de pantalla"
+    "screenshots": "Capturas de pantalla",
+    "pictureFailed": "No se pudo cargar esta imagen"
   },
   "projects": {
     "snip": {
