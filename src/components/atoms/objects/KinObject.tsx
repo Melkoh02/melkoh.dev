@@ -1,6 +1,6 @@
 import ShelfObject from "./ShelfObject";
 
-export default function FamilyTreeObject() {
+export default function KinObject() {
   return (
     <ShelfObject>
       <g className="part-rock">

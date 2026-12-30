@@ -2,14 +2,15 @@ import type { ComponentType } from "react";
 
 import coopYsa01 from "../assets/coop_ysa_01.png";
 import coopYsa02 from "../assets/coop_ysa_02.png";
-import familyTree01 from "../assets/family_tree_01.jpg";
-import familyTree02 from "../assets/family_tree_02.jpg";
 import froggy01 from "../assets/froggy_01.jpg";
 import froggy02 from "../assets/froggy_02.jpg";
 import froggy03 from "../assets/froggy_03.jpg";
 import games01 from "../assets/games_01.jpg";
 import games02 from "../assets/games_02.jpg";
 import games03 from "../assets/games_03.jpg";
+import kin01 from "../assets/kin_01.jpg";
+import kin02 from "../assets/kin_02.jpg";
+import kin03 from "../assets/kin_03.jpg";
 import mango01 from "../assets/mango_01.png";
 import mango02 from "../assets/mango_02.png";
 import mango03 from "../assets/mango_03.png";
@@ -22,9 +23,9 @@ import snip01 from "../assets/snip_01.jpg";
 import snip02 from "../assets/snip_02.jpg";
 import solveArena01 from "../assets/solve_arena_01.png";
 import solveArena02 from "../assets/solve_arena_02.png";
-import FamilyTreeObject from "../components/atoms/objects/FamilyTreeObject";
 import FroggyObject from "../components/atoms/objects/FroggyObject";
 import GamesObject from "../components/atoms/objects/GamesObject";
+import KinObject from "../components/atoms/objects/KinObject";
 import MangoObject from "../components/atoms/objects/MangoObject";
 import SelfTrackerObject from "../components/atoms/objects/SelfTrackerObject";
 import SnapObject from "../components/atoms/objects/SnapObject";
@@ -118,11 +119,13 @@ export const TOOLS: Project[] = [
     gallery: { type: "phones", images: [froggy01, froggy02, froggy03] },
   },
   {
-    id: "familyTree",
-    ShelfItem: FamilyTreeObject,
+    id: "kin",
+    ShelfItem: KinObject,
     tint: "#eadcc4",
     stack: ["React 19", "TypeScript", "Vite", "Supabase", "d3-zoom"],
-    gallery: { type: "screens", images: [familyTree01, familyTree02] },
+    gallery: { type: "screens", images: [kin01, kin02, kin03] },
+    url: "https://kin.melkoh.dev",
+    code: "https://github.com/Melkoh02/kin",
   },
 ];
 
