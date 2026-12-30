@@ -1,37 +1,41 @@
 import { useTranslation } from "react-i18next";
-import SocialLinks from "../molecules/SocialLinks";
+
+import SectionTitle from "../atoms/SectionTitle";
+
+const EMAIL = "contact@melkoh.dev";
+const SOCIAL_LINKS = [
+  { label: "GitHub", href: "https://github.com/Melkoh02" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/milko-gutierrez/" },
+  { label: "Instagram", href: "https://www.instagram.com/melkoh.dev" },
+];
 
 export default function ContactSection() {
   const { t } = useTranslation();
 
   return (
-    <section
+    <footer
       id="contact"
-      className="px-6 lg:px-24 pb-12 bg-zinc-950 text-white flex flex-col min-h-dvh">
-      <div className="max-w-7xl mx-auto text-center space-y-12 flex-1 flex flex-col justify-center">
-        <span className="font-label text-xs uppercase tracking-[0.3em] opacity-50">
-          {t("contact.label")}
-        </span>
-        <h2 className="text-[clamp(2.5rem,6vw,5rem)] font-bold tracking-tighter leading-tight">
-          {t("contact.title")}
-        </h2>
-        <div className="pt-12">
-          <a
-            href={`mailto:${t("contact.email")}`}
-            className="text-2xl md:text-3xl font-light hover:opacity-70 transition-opacity border-b-2 border-white/20 pb-2">
-            {t("contact.email")}
-          </a>
-        </div>
+      className="gutter flex flex-wrap items-end justify-between gap-x-12 gap-y-6 bg-wall-dark pt-20 pb-8">
+      <div>
+        <SectionTitle>{t("contact.title")}</SectionTitle>
+        <a
+          href={`mailto:${EMAIL}`}
+          className="mt-6 inline-flex min-h-[54px] items-center rounded-[14px] bg-gold px-[26px] text-xl font-semibold text-ink hover:bg-white">
+          {EMAIL}
+        </a>
       </div>
-
-      <footer className="mt-auto pt-12 max-w-7xl mx-auto w-full">
-        <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-          <div className="font-headline text-xs tracking-[0.1rem] uppercase font-medium text-zinc-400">
-            {t("footer.copyright", { year: new Date().getFullYear() })}
-          </div>
-          <SocialLinks />
-        </div>
-      </footer>
-    </section>
+      <div className="flex flex-wrap gap-x-7">
+        {SOCIAL_LINKS.map(({ label, href }) => (
+          <a
+            key={label}
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="py-2.5 underline underline-offset-4">
+            {label}
+          </a>
+        ))}
+      </div>
+    </footer>
   );
 }
