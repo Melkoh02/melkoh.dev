@@ -10,7 +10,6 @@ interface ScreenshotStripProps {
 export default function ScreenshotStrip({ project }: ScreenshotStripProps) {
   const { t } = useTranslation();
   const { gallery, id } = project;
-  if (gallery.type === "drawing") return null;
 
   const captions = t(`projects.${id}.captions`, {
     returnObjects: true,

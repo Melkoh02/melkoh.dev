@@ -93,7 +93,7 @@ src/
 
 1. Draw its object in `src/components/atoms/objects/`, on the 200 by 220 frame of `ShelfObject`
 2. Add it to `TOOLS` or `WORK` in `src/data/projects.ts`. Without a `url` it shows as on the way; add `code` only for public repositories
-3. Add its text under `projects.<id>` in both locale files, with one caption per screenshot, or a single one for `phones` and `drawing` galleries
+3. Add its text under `projects.<id>` in both locale files, with one caption per screenshot, or a single one for `phones` galleries
 
 ## Adding a New Language
 

@@ -13,6 +13,9 @@ import games03 from "../assets/games_03.jpg";
 import mango01 from "../assets/mango_01.png";
 import mango02 from "../assets/mango_02.png";
 import mango03 from "../assets/mango_03.png";
+import selfTracker01 from "../assets/self_tracker_01.jpg";
+import selfTracker02 from "../assets/self_tracker_02.jpg";
+import selfTracker03 from "../assets/self_tracker_03.jpg";
 import snap01 from "../assets/snap_01.jpg";
 import snap02 from "../assets/snap_02.jpg";
 import snip01 from "../assets/snip_01.jpg";
@@ -24,7 +27,6 @@ import FroggyObject from "../components/atoms/objects/FroggyObject";
 import GamesObject from "../components/atoms/objects/GamesObject";
 import MangoObject from "../components/atoms/objects/MangoObject";
 import SelfTrackerObject from "../components/atoms/objects/SelfTrackerObject";
-import SelfTrackerScene from "../components/atoms/objects/SelfTrackerScene";
 import SnapObject from "../components/atoms/objects/SnapObject";
 import SnipObject from "../components/atoms/objects/SnipObject";
 import SolveArenaObject from "../components/atoms/objects/SolveArenaObject";
@@ -33,12 +35,11 @@ import YsatenosObject from "../components/atoms/objects/YsatenosObject";
 /**
  * - `screens`: one large picture at a time, with a caption each
  * - `phones`: phone screens side by side, with one caption
- * - `drawing`: an illustration, for a project without screenshots yet
  */
-export type Gallery =
-  | { type: "screens"; images: string[] }
-  | { type: "phones"; images: string[] }
-  | { type: "drawing"; Drawing: ComponentType<{ label: string }> };
+export interface Gallery {
+  type: "screens" | "phones";
+  images: string[];
+}
 
 /** The text of each project is in the locale files, under `projects.<id>`. */
 export interface Project {
@@ -102,7 +103,10 @@ export const TOOLS: Project[] = [
     ShelfItem: SelfTrackerObject,
     tint: "#2a6a6d",
     stack: ["React 19", "TypeScript", "MUI", "MobX", "Recharts", "Firebase"],
-    gallery: { type: "drawing", Drawing: SelfTrackerScene },
+    gallery: {
+      type: "phones",
+      images: [selfTracker01, selfTracker02, selfTracker03],
+    },
     url: "https://self-tracker-e2b4a.web.app",
     needsAccount: true,
   },

@@ -4,7 +4,6 @@ import { useTranslation } from "react-i18next";
 import type { Project } from "../../data/projects";
 import CloseButton from "../atoms/CloseButton";
 import ProjectDetails from "./ProjectDetails";
-import ProjectGallery from "./ProjectGallery";
 import ProjectLinks from "./ProjectLinks";
 import ScreenshotStrip from "./ScreenshotStrip";
 
@@ -21,7 +20,6 @@ export default function ProjectSheet({ project, onClose }: ProjectSheetProps) {
   const { t } = useTranslation();
   const ref = useRef<HTMLDialogElement>(null);
   const name = t(`projects.${project.id}.name`);
-  const { gallery } = project;
 
   useEffect(() => {
     if (!ref.current?.open) ref.current?.showModal();
@@ -53,13 +51,7 @@ export default function ProjectSheet({ project, onClose }: ProjectSheetProps) {
         </div>
 
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain pb-6">
-          {gallery.type === "drawing" ? (
-            <div className="px-[18px]">
-              <ProjectGallery project={project} />
-            </div>
-          ) : (
-            <ScreenshotStrip project={project} />
-          )}
+          <ScreenshotStrip project={project} />
           <div className="px-[18px] pt-5">
             <ProjectDetails project={project} />
           </div>
