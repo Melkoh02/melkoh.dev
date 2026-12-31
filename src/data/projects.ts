@@ -129,11 +129,20 @@ export const TOOLS: Project[] = [
     id: "froggy",
     ShelfItem: FroggyObject,
     tint: "#ffe5a8",
-    stack: ["React Native", "Expo", "TypeScript", "SQLite", "Drizzle ORM"],
+    stack: [
+      "React Native",
+      "Expo",
+      "TypeScript",
+      "SQLite",
+      "Drizzle ORM",
+      "Firebase",
+    ],
     gallery: {
       type: "phones",
       images: [froggy01, froggy02, froggy03].map(phone),
     },
+    url: "https://froggy.melkoh.dev",
+    needsAccount: true,
   },
   {
     id: "kin",
