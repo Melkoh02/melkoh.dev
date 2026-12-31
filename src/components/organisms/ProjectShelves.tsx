@@ -1,13 +1,27 @@
-import { Fragment, useLayoutEffect, useRef, useState } from "react";
+import {
+  Fragment,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { useTranslation } from "react-i18next";
 
 import { TOOLS, WORK, type Project } from "../../data/projects";
 import useMediaQuery from "../../lib/hooks/useMediaQuery";
 import prefersReducedMotion from "../../lib/prefersReducedMotion";
+import EmptyPlace from "../atoms/EmptyPlace";
 import SectionTitle from "../atoms/SectionTitle";
 import ProjectPanel from "../molecules/ProjectPanel";
 import ProjectSheet from "../molecules/ProjectSheet";
 import ShelfButton from "../molecules/ShelfButton";
+
+// Places left on the last shelf of tools: three to a shelf on a phone, and four
+// on a tablet. Wider screens, and phones on their side, fit them all on one.
+const emptyPlaces = (perShelf: number) =>
+  (perShelf - (TOOLS.length % perShelf)) % perShelf;
+const EMPTY_PHONE = emptyPlaces(3);
+const EMPTY_TABLET = emptyPlaces(4);
 
 const MARGIN = 16;
 const GLIDE = "cubic-bezier(0.2, 0.8, 0.2, 1)";
@@ -126,7 +140,12 @@ export default function ProjectShelves() {
     document.getElementById(buttonId(id))?.focus({ preventScroll: true });
   };
 
-  const renderShelf = (projects: Project[], columns: string, start: number) => (
+  const renderShelf = (
+    projects: Project[],
+    columns: string,
+    start: number,
+    after?: ReactNode,
+  ) => (
     <div className={`grid grid-flow-dense max-sm:gap-y-7 ${columns}`}>
       {projects.map((project, i) => (
         <Fragment key={project.id}>
@@ -149,6 +168,7 @@ export default function ProjectShelves() {
           )}
         </Fragment>
       ))}
+      {after}
     </div>
   );
 
@@ -160,8 +180,17 @@ export default function ProjectShelves() {
         className="pt-[clamp(28px,5vw,72px)]">
         {renderShelf(
           TOOLS,
-          "grid-cols-3 lg:grid-cols-6 sm:[@media(max-height:500px)]:grid-cols-6",
+          "grid-cols-3 sm:grid-cols-4 lg:grid-cols-7 sm:[@media(max-height:500px)]:grid-cols-7",
           0,
+          Array.from(
+            { length: Math.max(EMPTY_PHONE, EMPTY_TABLET) },
+            (_, i) => (
+              <EmptyPlace
+                key={i}
+                className={`lg:hidden sm:[@media(max-height:500px)]:hidden ${i < EMPTY_PHONE ? "" : "max-sm:hidden"} ${i < EMPTY_TABLET ? "" : "sm:hidden"}`}
+              />
+            ),
+          ),
         )}
       </section>
       <section id="work" className="pt-12 pb-7 max-sm:pb-12">
