@@ -97,17 +97,18 @@
     },
     "froggy": {
       "name": "Froggy",
-      "caption": "En camino",
-      "shortCaption": "En camino",
-      "kind": "Control de gastos, en camino",
-      "description": "Una app de gastos para el teléfono. Lleva los ingresos, gastos y transferencias de todas tus cuentas, y guarda todo en el teléfono.",
+      "caption": "Controla tu dinero",
+      "shortCaption": "Control de gastos",
+      "kind": "Control de gastos",
+      "description": "Una app de gastos para el teléfono y la computadora. Lleva los ingresos, gastos y transferencias de todas tus cuentas, funciona sin internet y se sincroniza entre tus dispositivos.",
       "points": [
         "Cuentas en 33 monedas",
         "Presupuestos, y un mapa de dónde gastas",
         "Pagos que se repiten solos",
-        "Copias de seguridad automáticas cada día"
+        "Cuánto puedes gastar, después de pagos y presupuestos"
       ],
-      "captions": ["Inicio, presupuestos y cuentas, con datos de ejemplo"]
+      "captions": ["Inicio, presupuestos y cuentas, con datos de ejemplo"],
+      "open": "Abrir Froggy"
     },
     "kin": {
       "name": "Kin",
