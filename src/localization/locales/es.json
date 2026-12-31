@@ -59,6 +59,25 @@
       "captions": ["Una imagen abierta con sus capas", "El menú de efectos"],
       "open": "Abrir Snap"
     },
+    "swap": {
+      "name": "Swap",
+      "caption": "Convierte archivos",
+      "shortCaption": "Convertidor de archivos",
+      "kind": "Convertidor de archivos",
+      "description": "Suelta archivos de cualquier tipo, elige un formato para cada uno y descarga los resultados. Convierte imágenes, video, sonido, documentos, tablas y más en el navegador, así que tus archivos nunca salen de tu dispositivo.",
+      "points": [
+        "Abre 95 formatos",
+        "Una vista de cada resultado, con un antes y después para las imágenes",
+        "PDF unidos, divididos o convertidos en imágenes",
+        "Imágenes por debajo de un límite de tamaño"
+      ],
+      "captions": [
+        "Tres imágenes y un sonido, convertidos",
+        "Una imagen antes y después",
+        "Un documento convertido en PDF"
+      ],
+      "open": "Abrir Swap"
+    },
     "games": {
       "name": "Juegos",
       "caption": "Juegos de grupo en un solo teléfono",
