@@ -2,6 +2,16 @@
 
 All notable changes to this project are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.6.0] - 2026-12-31
+
+### Added
+
+- Swap, the file converter, joins the shelf with its own object, three screenshots, and links to the app and its code.
+
+### Changed
+
+- The shelves fit seven tools: all on one shelf on wide screens, four per shelf on tablets and three on phones. A shelf that isn't full still runs across the page.
+
 ## [0.5.0] - 2026-12-30
 
 ### Added
@@ -85,6 +95,7 @@ All notable changes to this project are listed here. The format follows [Keep a 
 - The previous design, with its half-working dark mode and the search and grid buttons that did nothing.
 - The My Wallet and melkoh.dev cards. Froggy, the rework of My Wallet, takes its place.
 
+[0.6.0]: https://github.com/Melkoh02/melkoh.dev/releases/tag/v0.6.0
 [0.5.0]: https://github.com/Melkoh02/melkoh.dev/releases/tag/v0.5.0
 [0.4.1]: https://github.com/Melkoh02/melkoh.dev/releases/tag/v0.4.1
 [0.4.0]: https://github.com/Melkoh02/melkoh.dev/releases/tag/v0.4.0
