@@ -92,17 +92,18 @@
     },
     "froggy": {
       "name": "Froggy",
-      "caption": "On the way",
-      "shortCaption": "On the way",
-      "kind": "Money tracker, on the way",
-      "description": "An expense tracker for phones. It keeps track of income, spending and transfers across all your accounts, and stores everything on the phone.",
+      "caption": "Track your money",
+      "shortCaption": "Money tracker",
+      "kind": "Money tracker",
+      "description": "An expense tracker for your phone and computer. It keeps track of income, spending and transfers across all your accounts, works without internet, and syncs between your devices.",
       "points": [
         "Accounts in 33 currencies",
         "Budgets, and a map of where you spend",
         "Payments that repeat by themselves",
-        "Automatic daily backups"
+        "What is safe to spend, after bills and budgets"
       ],
-      "captions": ["Home, budgets and accounts, with sample data"]
+      "captions": ["Home, budgets and accounts, with sample data"],
+      "open": "Open Froggy"
     },
     "kin": {
       "name": "Kin",
