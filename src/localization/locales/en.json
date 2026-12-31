@@ -56,6 +56,25 @@
       "captions": ["A picture open with its layers", "The effects menu"],
       "open": "Open Snap"
     },
+    "swap": {
+      "name": "Swap",
+      "caption": "Convert files",
+      "shortCaption": "File converter",
+      "kind": "File converter",
+      "description": "Drop in any mix of files, pick a format for each kind and download the results. It converts pictures, video, sound, documents, tables and more in the browser, so your files never leave your device.",
+      "points": [
+        "Opens 95 formats",
+        "A look at every result, with a before and after for pictures",
+        "PDFs joined, split or turned into pictures",
+        "Pictures kept under a size limit"
+      ],
+      "captions": [
+        "Three pictures and a sound, converted",
+        "A picture before and after",
+        "A document turned into a PDF"
+      ],
+      "open": "Open Swap"
+    },
     "games": {
       "name": "Games",
       "caption": "Party games on one phone",

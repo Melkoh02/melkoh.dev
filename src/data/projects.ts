@@ -23,6 +23,9 @@ import snip01 from "../assets/snip_01.jpg";
 import snip02 from "../assets/snip_02.jpg";
 import solveArena01 from "../assets/solve_arena_01.webp";
 import solveArena02 from "../assets/solve_arena_02.webp";
+import swap01 from "../assets/swap_01.jpg";
+import swap02 from "../assets/swap_02.jpg";
+import swap03 from "../assets/swap_03.jpg";
 import FroggyObject from "../components/atoms/objects/FroggyObject";
 import GamesObject from "../components/atoms/objects/GamesObject";
 import KinObject from "../components/atoms/objects/KinObject";
@@ -31,6 +34,7 @@ import SelfTrackerObject from "../components/atoms/objects/SelfTrackerObject";
 import SnapObject from "../components/atoms/objects/SnapObject";
 import SnipObject from "../components/atoms/objects/SnipObject";
 import SolveArenaObject from "../components/atoms/objects/SolveArenaObject";
+import SwapObject from "../components/atoms/objects/SwapObject";
 import YsatenosObject from "../components/atoms/objects/YsatenosObject";
 
 /** The size is needed up front, to hold the place while the picture loads. */
@@ -103,6 +107,22 @@ export const TOOLS: Project[] = [
     gallery: { type: "screens", images: [snap01, snap02].map(wide) },
     url: "https://snap.melkoh.dev",
     code: "https://github.com/Melkoh02/snap",
+  },
+  {
+    id: "swap",
+    ShelfItem: SwapObject,
+    tint: "#111111",
+    stack: [
+      "React 19",
+      "TypeScript",
+      "Vite",
+      "Zustand",
+      "WebAssembly",
+      "WebCodecs",
+    ],
+    gallery: { type: "screens", images: [swap01, swap02, swap03].map(wide) },
+    url: "https://swap.melkoh.dev",
+    code: "https://github.com/Melkoh02/swap",
   },
   {
     id: "games",

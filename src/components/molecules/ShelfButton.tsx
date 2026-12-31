@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 
 import type { Project } from "../../data/projects";
 import preloadPictures from "../../lib/preloadPictures";
+import ShelfBoard from "../atoms/ShelfBoard";
 
 interface ShelfButtonProps {
   id: string;
@@ -47,9 +48,7 @@ export default function ShelfButton({
       <span className="block w-full px-2.5">
         <ShelfItem />
       </span>
-      <span className="block h-3 w-full bg-wood sm:h-4" />
-      <span className="block h-[7px] w-full sm:h-[9px] bg-wood-dark" />
-      <span className="block h-2 w-full bg-wall-dark sm:h-3" />
+      <ShelfBoard />
       <span className="block w-full px-1 pt-2 sm:px-3.5 sm:pb-3.5">
         <strong className="block text-[17px] leading-[1.2] font-bold sm:text-xl sm:leading-normal">
           {t(`projects.${project.id}.name`)}

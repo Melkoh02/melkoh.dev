@@ -253,6 +253,15 @@ html:has(.project-sheet[open]) {
 .shelf-object .part-flag {
   animation-name: part-flag;
 }
+.shelf-object .part-lift {
+  animation-name: part-lift;
+}
+.shelf-object .part-old {
+  animation-name: part-old;
+}
+.shelf-object .part-new {
+  animation-name: part-new;
+}
 .shelf-object .part-clap,
 .shelf-object .part-flash,
 .shelf-object .part-look,
@@ -262,7 +271,10 @@ html:has(.project-sheet[open]) {
 .shelf-object .part-wink,
 .shelf-object .part-leaf,
 .shelf-object .part-hop,
-.shelf-object .part-flag {
+.shelf-object .part-flag,
+.shelf-object .part-lift,
+.shelf-object .part-old,
+.shelf-object .part-new {
   transform-box: view-box;
 }
 .shelf-object .part-clap {
@@ -290,6 +302,65 @@ html:has(.project-sheet[open]) {
 }
 .shelf-object .part-flag {
   transform-origin: 102px 24px;
+}
+/* The top block of Swap turns around in the air, and back half a loop later. */
+.shelf-object .part-lift,
+.shelf-object .part-old,
+.shelf-object .part-new {
+  transform-origin: 100px 134px;
+}
+.shelf-object .part-new {
+  transform: scaleX(0);
+}
+@keyframes part-lift {
+  0%,
+  8%,
+  10.5%,
+  50%,
+  58%,
+  60.5%,
+  100% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);
+  }
+  4%,
+  54% {
+    transform: translateY(-26px);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
+  }
+  9.2%,
+  59.2% {
+    transform: translateY(-4px);
+    animation-timing-function: ease-in;
+  }
+}
+@keyframes part-old {
+  0%,
+  1%,
+  57%,
+  100% {
+    transform: none;
+    animation-timing-function: ease-in;
+  }
+  4%,
+  54% {
+    transform: scaleX(0);
+    animation-timing-function: ease-out;
+  }
+}
+@keyframes part-new {
+  0%,
+  4%,
+  54%,
+  100% {
+    transform: scaleX(0);
+    animation-timing-function: ease-out;
+  }
+  7%,
+  51% {
+    transform: none;
+    animation-timing-function: ease-in;
+  }
 }
 @keyframes part-clap {
   0%,
