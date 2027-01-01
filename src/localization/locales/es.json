@@ -11,7 +11,7 @@
     "description": "Soy Melkoh, desarrollador full stack. Elige algo del estante para ver qué hace y cómo está hecho."
   },
   "work": {
-    "title": "Más de mi trabajo"
+    "title": "Hecho para otros"
   },
   "panel": {
     "about": "Sobre {{name}}",
@@ -96,6 +96,25 @@
         "Una nota con tareas dentro"
       ],
       "open": "Abrir Step"
+    },
+    "skip": {
+      "name": "Skip",
+      "caption": "Cronometra tus cubos",
+      "shortCaption": "Timer de cubos",
+      "kind": "Timer de speedcubing",
+      "description": "Un timer para quienes resuelven cubos contra el reloj, que además entrena sus algoritmos. Funciona sin conexión, y puedes empezar sin una cuenta o iniciar sesión para sincronizar tus tiempos.",
+      "points": [
+        "Todas las categorías oficiales, con una imagen de cada mezcla",
+        "Mezclas que terminan en los algoritmos que quieres practicar",
+        "Promedios, gráficos y tus tiempos por color de cruz",
+        "Importa tus tiempos de csTimer"
+      ],
+      "captions": [
+        "El timer, con los promedios y la mezcla",
+        "Cómo cambian y se reparten los tiempos",
+        "Algoritmos elegidos para entrenar"
+      ],
+      "open": "Abrir Skip"
     },
     "games": {
       "name": "Juegos",

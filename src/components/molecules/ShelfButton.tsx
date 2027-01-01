@@ -45,7 +45,7 @@ export default function ShelfButton({
       onFocus={() => preloadPictures(project)}
       style={{ "--delay": `${delay}s` } as CSSProperties}
       className="shelf-button flex w-full cursor-pointer flex-col text-center text-white">
-      <span className="block w-full px-2.5">
+      <span className="block w-full px-2.5 sm:pt-5">
         <ShelfItem />
       </span>
       <ShelfBoard />

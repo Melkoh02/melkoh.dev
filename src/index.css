@@ -271,6 +271,12 @@ html:has(.project-sheet[open]) {
 .shelf-object .part-check {
   animation-name: part-check;
 }
+.shelf-object .part-tap {
+  animation-name: part-tap;
+}
+.shelf-object .part-count {
+  animation-name: part-count;
+}
 .shelf-object .part-clap,
 .shelf-object .part-flash,
 .shelf-object .part-look,
@@ -286,8 +292,13 @@ html:has(.project-sheet[open]) {
 .shelf-object .part-new,
 .shelf-object .part-cross,
 .shelf-object .part-climb,
-.shelf-object .part-check {
+.shelf-object .part-check,
+.shelf-object .part-tap,
+.shelf-object .part-count {
   transform-box: view-box;
+}
+.shelf-object .part-tap {
+  transform-origin: 100px 150px;
 }
 .shelf-object .part-check {
   transform-origin: 162px 50px;
@@ -453,6 +464,76 @@ html:has(.project-sheet[open]) {
   }
   18.8% {
     transform: scale(1.25);
+  }
+}
+/* Skip lands on its timer to start it, and again to stop it. */
+@keyframes part-tap {
+  0%,
+  5.2%,
+  10.8%,
+  18%,
+  100% {
+    transform: none;
+  }
+  0.8%,
+  11.6% {
+    transform: scale(1.06, 0.92);
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);
+  }
+  2.2%,
+  13.2% {
+    transform: translateY(-24px) scale(0.98, 1.03);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
+  }
+  3.6%,
+  14.8% {
+    transform: scale(1.08, 0.88);
+    animation-timing-function: ease-out;
+  }
+  16.4% {
+    transform: scale(0.98, 1.03);
+  }
+}
+@keyframes part-count {
+  0% {
+    transform: none;
+    animation-timing-function: step-end;
+  }
+  3.6% {
+    transform: translateY(-272px);
+    animation-timing-function: step-end;
+  }
+  5% {
+    transform: translateY(-238px);
+    animation-timing-function: step-end;
+  }
+  6.4% {
+    transform: translateY(-204px);
+    animation-timing-function: step-end;
+  }
+  7.8% {
+    transform: translateY(-170px);
+    animation-timing-function: step-end;
+  }
+  9.2% {
+    transform: translateY(-136px);
+    animation-timing-function: step-end;
+  }
+  10.6% {
+    transform: translateY(-102px);
+    animation-timing-function: step-end;
+  }
+  12% {
+    transform: translateY(-68px);
+    animation-timing-function: step-end;
+  }
+  13.4% {
+    transform: translateY(-34px);
+    animation-timing-function: step-end;
+  }
+  14.8%,
+  100% {
+    transform: none;
   }
 }
 @keyframes part-clap {
