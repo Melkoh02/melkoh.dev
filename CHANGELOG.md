@@ -2,6 +2,21 @@
 
 All notable changes to this project are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.8.0] - 2027-01-01
+
+### Added
+
+- Skip, the speedcube timer that also trains algorithms, joins the shelf with its own object, three screenshots, and links to the app and its code.
+
+### Changed
+
+- "More of my work" is now "Made for others", with Billetera Mango and Cooperativa Ysateños sharing the shelf.
+- The shelves fit nine tools: three per shelf on phones and tablets, five on laptops, and all on one shelf on very wide screens.
+
+### Removed
+
+- Solve Arena no longer shows on the site. Skip takes its place.
+
 ## [0.7.0] - 2026-12-31
 
 ### Added
@@ -105,6 +120,7 @@ All notable changes to this project are listed here. The format follows [Keep a 
 - The previous design, with its half-working dark mode and the search and grid buttons that did nothing.
 - The My Wallet and melkoh.dev cards. Froggy, the rework of My Wallet, takes its place.
 
+[0.8.0]: https://github.com/Melkoh02/melkoh.dev/releases/tag/v0.8.0
 [0.7.0]: https://github.com/Melkoh02/melkoh.dev/releases/tag/v0.7.0
 [0.6.0]: https://github.com/Melkoh02/melkoh.dev/releases/tag/v0.6.0
 [0.5.0]: https://github.com/Melkoh02/melkoh.dev/releases/tag/v0.5.0
