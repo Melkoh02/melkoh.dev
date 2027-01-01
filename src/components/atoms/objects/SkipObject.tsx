@@ -1,16 +1,17 @@
 import ShelfObject from "./ShelfObject";
 
-// What the display shows while the timer runs. The last one is the time it
-// stops at, and each of the others waits one row further down.
+// What the display shows while the timer runs. The first one is the time it
+// stops at, Feliks Zemdegs' world record of 2016, and each of the others waits
+// one row further down.
 const TIMES = [
-  "9.87",
-  "8.63",
-  "7.40",
-  "6.12",
-  "4.93",
-  "3.78",
-  "2.51",
-  "1.24",
+  "4.73",
+  "4.12",
+  "3.54",
+  "2.96",
+  "2.37",
+  "1.78",
+  "1.19",
+  "0.60",
   "0.00",
 ];
 const ROW = 34;
