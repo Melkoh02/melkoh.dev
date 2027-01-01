@@ -11,7 +11,7 @@
     "description": "I’m Melkoh, a full stack developer. Pick something off the shelf to see what it does and how it’s made."
   },
   "work": {
-    "title": "More of my work"
+    "title": "Made for others"
   },
   "panel": {
     "about": "About {{name}}",
@@ -93,6 +93,25 @@
         "A note with tasks inside it"
       ],
       "open": "Open Step"
+    },
+    "skip": {
+      "name": "Skip",
+      "caption": "Time your cube solves",
+      "shortCaption": "Cube timer",
+      "kind": "Speedcube timer",
+      "description": "A timer for people who solve cubes against the clock, which also trains their algorithms. It works without a connection, and you can start without an account or sign in to sync your solves.",
+      "points": [
+        "Every official event, with a picture of each scramble",
+        "Scrambles that end in the algorithms you want to practise",
+        "Averages, graphs, and your times for each cross colour",
+        "Brings in your solves from csTimer"
+      ],
+      "captions": [
+        "The timer, with averages and the scramble",
+        "How the times change and spread",
+        "Algorithms picked for a training set"
+      ],
+      "open": "Open Skip"
     },
     "games": {
       "name": "Games",

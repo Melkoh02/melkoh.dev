@@ -17,6 +17,9 @@ import mango03 from "../assets/mango_03.webp";
 import selfTracker01 from "../assets/self_tracker_01.jpg";
 import selfTracker02 from "../assets/self_tracker_02.jpg";
 import selfTracker03 from "../assets/self_tracker_03.jpg";
+import skip01 from "../assets/skip_01.jpg";
+import skip02 from "../assets/skip_02.jpg";
+import skip03 from "../assets/skip_03.jpg";
 import snap01 from "../assets/snap_01.jpg";
 import snap02 from "../assets/snap_02.jpg";
 import snip01 from "../assets/snip_01.jpg";
@@ -34,6 +37,7 @@ import GamesObject from "../components/atoms/objects/GamesObject";
 import KinObject from "../components/atoms/objects/KinObject";
 import MangoObject from "../components/atoms/objects/MangoObject";
 import SelfTrackerObject from "../components/atoms/objects/SelfTrackerObject";
+import SkipObject from "../components/atoms/objects/SkipObject";
 import SnapObject from "../components/atoms/objects/SnapObject";
 import SnipObject from "../components/atoms/objects/SnipObject";
 import SolveArenaObject from "../components/atoms/objects/SolveArenaObject";
@@ -77,9 +81,13 @@ export interface Project {
   /** Only for public repositories. */
   code?: string;
   needsAccount?: boolean;
+  /** Keeps the project here without showing it on the site. */
+  isHidden?: boolean;
 }
 
-export const TOOLS: Project[] = [
+const isShown = ({ isHidden }: Project) => !isHidden;
+
+const ALL_TOOLS: Project[] = [
   {
     id: "snip",
     ShelfItem: SnipObject,
@@ -145,6 +153,23 @@ export const TOOLS: Project[] = [
     code: "https://github.com/Melkoh02/step",
   },
   {
+    id: "skip",
+    ShelfItem: SkipObject,
+    tint: "#111111",
+    stack: [
+      "React 19",
+      "TypeScript",
+      "Vite",
+      "Zustand",
+      "cubing.js",
+      "IndexedDB",
+      "Firebase",
+    ],
+    gallery: { type: "screens", images: [skip01, skip02, skip03].map(wide) },
+    url: "https://skip.melkoh.dev",
+    code: "https://github.com/Melkoh02/skip",
+  },
+  {
     id: "games",
     ShelfItem: GamesObject,
     tint: "#1c1022",
@@ -195,7 +220,7 @@ export const TOOLS: Project[] = [
   },
 ];
 
-export const WORK: Project[] = [
+const ALL_WORK: Project[] = [
   {
     id: "mango",
     ShelfItem: MangoObject,
@@ -225,6 +250,7 @@ export const WORK: Project[] = [
     },
     url: "https://solvearena.net/",
     code: "https://github.com/Melkoh02/solve-arena",
+    isHidden: true,
   },
   {
     id: "coopYsa",
@@ -239,3 +265,6 @@ export const WORK: Project[] = [
     code: "https://github.com/Melkoh02/coop-ysa",
   },
 ];
+
+export const TOOLS = ALL_TOOLS.filter(isShown);
+export const WORK = ALL_WORK.filter(isShown);

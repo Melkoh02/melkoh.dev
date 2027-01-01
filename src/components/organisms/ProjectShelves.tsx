@@ -16,13 +16,13 @@ import ProjectPanel from "../molecules/ProjectPanel";
 import ProjectSheet from "../molecules/ProjectSheet";
 import ShelfButton from "../molecules/ShelfButton";
 
-// Places left on the last shelf of tools: three to a shelf on a phone, and four
-// up to a small laptop. Wider screens, and most phones on their side, fit them
-// all on one.
+// Places left on the last shelf of tools: three to a shelf on phones and tablets,
+// and five on laptops and phones on their side. Very wide screens fit them all
+// on one.
 const emptyPlaces = (perShelf: number) =>
   (perShelf - (TOOLS.length % perShelf)) % perShelf;
-const EMPTY_PHONE = emptyPlaces(3);
-const EMPTY_TABLET = emptyPlaces(4);
+const EMPTY_OF_THREE = emptyPlaces(3);
+const EMPTY_OF_FIVE = emptyPlaces(5);
 
 const MARGIN = 16;
 const GLIDE = "cubic-bezier(0.2, 0.8, 0.2, 1)";
@@ -181,14 +181,14 @@ export default function ProjectShelves() {
         className="pt-[clamp(28px,5vw,72px)]">
         {renderShelf(
           TOOLS,
-          "grid-cols-3 sm:grid-cols-4 xl:grid-cols-8 md:[@media(max-height:500px)]:grid-cols-8",
+          "grid-cols-3 lg:grid-cols-5 2xl:grid-cols-9 sm:max-lg:[@media(max-height:500px)]:grid-cols-5",
           0,
           Array.from(
-            { length: Math.max(EMPTY_PHONE, EMPTY_TABLET) },
+            { length: Math.max(EMPTY_OF_THREE, EMPTY_OF_FIVE) },
             (_, i) => (
               <EmptyPlace
                 key={i}
-                className={`xl:hidden md:[@media(max-height:500px)]:hidden ${i < EMPTY_PHONE ? "" : "max-sm:hidden"} ${i < EMPTY_TABLET ? "" : "sm:hidden"}`}
+                className={`2xl:hidden ${i < EMPTY_OF_THREE ? "" : "hidden"} ${i < EMPTY_OF_FIVE ? "lg:block sm:max-lg:[@media(max-height:500px)]:block" : "lg:hidden sm:max-lg:[@media(max-height:500px)]:hidden"}`}
               />
             ),
           ),
@@ -198,7 +198,7 @@ export default function ProjectShelves() {
         <div className="gutter pb-7 sm:pb-11">
           <SectionTitle>{t("work.title")}</SectionTitle>
         </div>
-        {renderShelf(WORK, "grid-cols-3", 0.7)}
+        {renderShelf(WORK, "grid-cols-2", 0.7)}
       </section>
       {isPhone && openProject && (
         <ProjectSheet
