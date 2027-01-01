@@ -92,7 +92,7 @@ src/
 ## Adding a Project
 
 1. Draw its object in `src/components/atoms/objects/`, on the 200 by 220 frame of `ShelfObject`
-2. Add it to `TOOLS` or `WORK` in `src/data/projects.ts`. Without a `url` it shows as on the way; add `code` only for public repositories
+2. Add it to `ALL_TOOLS` or `ALL_WORK` in `src/data/projects.ts`. Without a `url` it shows as on the way; add `code` only for public repositories, and `isHidden` to keep a project without showing it
 3. Add its text under `projects.<id>` in both locale files, with one caption per screenshot, or a single one for `phones` galleries. Every picture needs its size, which holds its place while it loads
 
 ## Adding a New Language

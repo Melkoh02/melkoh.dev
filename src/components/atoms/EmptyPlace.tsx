@@ -5,7 +5,7 @@ import ShelfBoard from "./ShelfBoard";
 export default function EmptyPlace({ className }: { className: string }) {
   return (
     <div aria-hidden="true" className={className}>
-      <div className="px-2.5">
+      <div className="px-2.5 sm:pt-5">
         <ShelfObject>{null}</ShelfObject>
       </div>
       <ShelfBoard />
