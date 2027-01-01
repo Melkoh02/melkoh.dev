@@ -75,6 +75,25 @@
       ],
       "open": "Open Swap"
     },
+    "step": {
+      "name": "Step",
+      "caption": "Plan your tasks",
+      "shortCaption": "To-do list",
+      "kind": "To-do list",
+      "description": "A to-do list that can grow into a project, for people who find Jira too much. Tasks, goals and notes live in one place, and you can start without an account.",
+      "points": [
+        "Type “Pay rent tomorrow !! #home” to set the date, priority and tag",
+        "The same tasks as a list, board, table or calendar",
+        "Tasks that split into steps, or grow into goals",
+        "Notes where any line can become a task"
+      ],
+      "captions": [
+        "A list grouped by goals, with one task open",
+        "The same list as a board",
+        "A note with tasks inside it"
+      ],
+      "open": "Open Step"
+    },
     "games": {
       "name": "Games",
       "caption": "Party games on one phone",
