@@ -2,6 +2,12 @@
 
 All notable changes to this project are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.8.1] - 2027-01-01
+
+### Fixed
+
+- Skip's timer on the shelf stops at 4.73, Feliks Zemdegs' world record of 2016, instead of a made-up time.
+
 ## [0.8.0] - 2027-01-01
 
 ### Added
@@ -120,6 +126,7 @@ All notable changes to this project are listed here. The format follows [Keep a 
 - The previous design, with its half-working dark mode and the search and grid buttons that did nothing.
 - The My Wallet and melkoh.dev cards. Froggy, the rework of My Wallet, takes its place.
 
+[0.8.1]: https://github.com/Melkoh02/melkoh.dev/releases/tag/v0.8.1
 [0.8.0]: https://github.com/Melkoh02/melkoh.dev/releases/tag/v0.8.0
 [0.7.0]: https://github.com/Melkoh02/melkoh.dev/releases/tag/v0.7.0
 [0.6.0]: https://github.com/Melkoh02/melkoh.dev/releases/tag/v0.6.0
