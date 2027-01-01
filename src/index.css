@@ -262,6 +262,15 @@ html:has(.project-sheet[open]) {
 .shelf-object .part-new {
   animation-name: part-new;
 }
+.shelf-object .part-cross {
+  animation-name: part-cross;
+}
+.shelf-object .part-climb {
+  animation-name: part-climb;
+}
+.shelf-object .part-check {
+  animation-name: part-check;
+}
 .shelf-object .part-clap,
 .shelf-object .part-flash,
 .shelf-object .part-look,
@@ -274,8 +283,14 @@ html:has(.project-sheet[open]) {
 .shelf-object .part-flag,
 .shelf-object .part-lift,
 .shelf-object .part-old,
-.shelf-object .part-new {
+.shelf-object .part-new,
+.shelf-object .part-cross,
+.shelf-object .part-climb,
+.shelf-object .part-check {
   transform-box: view-box;
+}
+.shelf-object .part-check {
+  transform-origin: 162px 50px;
 }
 .shelf-object .part-clap {
   transform-origin: 34px 92px;
@@ -360,6 +375,84 @@ html:has(.project-sheet[open]) {
   51% {
     transform: none;
     animation-timing-function: ease-in;
+  }
+}
+/*
+ * The task of Step drops to the lowest step, climbs back up, and gets its check
+ * mark on top. Sideways and up are apart, so that each jump is a curve.
+ */
+@keyframes part-cross {
+  0%,
+  17%,
+  100% {
+    transform: none;
+    animation-timing-function: ease-out;
+  }
+  4%,
+  8% {
+    transform: translateX(-124px);
+    animation-timing-function: ease-in-out;
+  }
+  11%,
+  13% {
+    transform: translateX(-62px);
+    animation-timing-function: ease-in-out;
+  }
+  16% {
+    transform: none;
+  }
+}
+@keyframes part-climb {
+  0%,
+  18.8%,
+  100% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);
+  }
+  2% {
+    transform: translateY(-18px);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
+  }
+  6%,
+  7% {
+    transform: translateY(92px);
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);
+  }
+  9.5% {
+    transform: translateY(26px);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
+  }
+  11%,
+  12% {
+    transform: translateY(46px);
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);
+  }
+  14.5% {
+    transform: translateY(-20px);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
+  }
+  16% {
+    transform: none;
+    animation-timing-function: ease-out;
+  }
+  17.4% {
+    transform: translateY(-4px);
+    animation-timing-function: ease-in;
+  }
+}
+@keyframes part-check {
+  0%,
+  20.5%,
+  100% {
+    transform: none;
+  }
+  1.5%,
+  16.5% {
+    transform: scale(0);
+    animation-timing-function: ease-out;
+  }
+  18.8% {
+    transform: scale(1.25);
   }
 }
 @keyframes part-clap {
