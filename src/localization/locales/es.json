@@ -78,6 +78,25 @@
       ],
       "open": "Abrir Swap"
     },
+    "step": {
+      "name": "Step",
+      "caption": "Organiza tus tareas",
+      "shortCaption": "Lista de tareas",
+      "kind": "Lista de tareas",
+      "description": "Una lista de tareas que puede crecer hasta ser un proyecto, para quienes sienten que Jira es demasiado. Tareas, metas y notas en un solo lugar, y puedes empezar sin una cuenta.",
+      "points": [
+        "Escribe “Pay rent tomorrow !! #home” para poner la fecha, la prioridad y la etiqueta",
+        "Las mismas tareas como lista, tablero, tabla o calendario",
+        "Tareas que se dividen en pasos o se convierten en metas",
+        "Notas donde cualquier línea puede ser una tarea"
+      ],
+      "captions": [
+        "Una lista agrupada por metas, con una tarea abierta",
+        "La misma lista como tablero",
+        "Una nota con tareas dentro"
+      ],
+      "open": "Abrir Step"
+    },
     "games": {
       "name": "Juegos",
       "caption": "Juegos de grupo en un solo teléfono",

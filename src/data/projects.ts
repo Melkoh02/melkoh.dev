@@ -23,6 +23,9 @@ import snip01 from "../assets/snip_01.jpg";
 import snip02 from "../assets/snip_02.jpg";
 import solveArena01 from "../assets/solve_arena_01.webp";
 import solveArena02 from "../assets/solve_arena_02.webp";
+import step01 from "../assets/step_01.jpg";
+import step02 from "../assets/step_02.jpg";
+import step03 from "../assets/step_03.jpg";
 import swap01 from "../assets/swap_01.jpg";
 import swap02 from "../assets/swap_02.jpg";
 import swap03 from "../assets/swap_03.jpg";
@@ -34,6 +37,7 @@ import SelfTrackerObject from "../components/atoms/objects/SelfTrackerObject";
 import SnapObject from "../components/atoms/objects/SnapObject";
 import SnipObject from "../components/atoms/objects/SnipObject";
 import SolveArenaObject from "../components/atoms/objects/SolveArenaObject";
+import StepObject from "../components/atoms/objects/StepObject";
 import SwapObject from "../components/atoms/objects/SwapObject";
 import YsatenosObject from "../components/atoms/objects/YsatenosObject";
 
@@ -123,6 +127,22 @@ export const TOOLS: Project[] = [
     gallery: { type: "screens", images: [swap01, swap02, swap03].map(wide) },
     url: "https://swap.melkoh.dev",
     code: "https://github.com/Melkoh02/swap",
+  },
+  {
+    id: "step",
+    ShelfItem: StepObject,
+    tint: "#111111",
+    stack: [
+      "React 19",
+      "TypeScript",
+      "Vite",
+      "Zustand",
+      "IndexedDB",
+      "Firebase",
+    ],
+    gallery: { type: "screens", images: [step01, step02, step03].map(wide) },
+    url: "https://step.melkoh.dev",
+    code: "https://github.com/Melkoh02/step",
   },
   {
     id: "games",

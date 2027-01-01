@@ -17,7 +17,8 @@ import ProjectSheet from "../molecules/ProjectSheet";
 import ShelfButton from "../molecules/ShelfButton";
 
 // Places left on the last shelf of tools: three to a shelf on a phone, and four
-// on a tablet. Wider screens, and phones on their side, fit them all on one.
+// up to a small laptop. Wider screens, and most phones on their side, fit them
+// all on one.
 const emptyPlaces = (perShelf: number) =>
   (perShelf - (TOOLS.length % perShelf)) % perShelf;
 const EMPTY_PHONE = emptyPlaces(3);
@@ -180,14 +181,14 @@ export default function ProjectShelves() {
         className="pt-[clamp(28px,5vw,72px)]">
         {renderShelf(
           TOOLS,
-          "grid-cols-3 sm:grid-cols-4 lg:grid-cols-7 sm:[@media(max-height:500px)]:grid-cols-7",
+          "grid-cols-3 sm:grid-cols-4 xl:grid-cols-8 md:[@media(max-height:500px)]:grid-cols-8",
           0,
           Array.from(
             { length: Math.max(EMPTY_PHONE, EMPTY_TABLET) },
             (_, i) => (
               <EmptyPlace
                 key={i}
-                className={`lg:hidden sm:[@media(max-height:500px)]:hidden ${i < EMPTY_PHONE ? "" : "max-sm:hidden"} ${i < EMPTY_TABLET ? "" : "sm:hidden"}`}
+                className={`xl:hidden md:[@media(max-height:500px)]:hidden ${i < EMPTY_PHONE ? "" : "max-sm:hidden"} ${i < EMPTY_TABLET ? "" : "sm:hidden"}`}
               />
             ),
           ),
