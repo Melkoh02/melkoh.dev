@@ -60,6 +60,15 @@ yarn format        # Format with Prettier
 yarn format:check  # Check formatting without writing
 ```
 
+## App Menu
+
+`app-menu/` holds the menu that links all the apps, shown behind the logo in each of them. After a change, or to add an app, copy it into the projects in the folders next to this one and release each of them:
+
+```bash
+node app-menu/share.js          # Copy it into every app
+node app-menu/share.js --check  # Only list the apps with an old copy
+```
+
 ## Project Structure
 
 ```
